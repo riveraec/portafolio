@@ -688,6 +688,23 @@
     html[data-theme="dark"] .fo-ai-tool img.fo-ai-mono {
       filter: invert(1) brightness(1.1);
     }
+    .fo-ia-bridge {
+      width: 100%;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      color: var(--fo-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      overflow: visible;
+    }
+    .fo-ia-bridge a {
+      color: var(--fo-cyan);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .fo-ia-bridge a:hover {
+      text-decoration: underline;
+    }
     .fo-contact-panel {
       color: var(--fo-ink);
       border: 1px solid var(--fo-line);
