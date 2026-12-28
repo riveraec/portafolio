@@ -41,7 +41,7 @@
         document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
       })();
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=12" />
+    <link rel="stylesheet" href="assets/css/site.css?v=13" />
   </head>
   <body class="t">
     <a class="fo-skip t-btn" href="#contenido">Saltar al contenido</a>
@@ -153,7 +153,7 @@
             <p class="t-arch-label">Tipos de diagrama</p>
             <ul class="t-chips"><li><i class="bi bi-diagram-2" aria-hidden="true"></i>Modelo C4</li><li><i class="bi bi-bullseye" aria-hidden="true"></i>Contexto</li><li><i class="bi bi-layers" aria-hidden="true"></i>Componentes por capas</li><li><i class="bi bi-share" aria-hidden="true"></i>Integraciones</li><li><i class="bi bi-arrow-down-up" aria-hidden="true"></i>Flujo y secuencia</li><li><i class="bi bi-hdd-network" aria-hidden="true"></i>Red</li><li><i class="bi bi-shield-check" aria-hidden="true"></i>Alta disponibilidad</li><li><i class="bi bi-arrow-left-right" aria-hidden="true"></i>As-Is / To-Be</li></ul>
             <p class="t-arch-label">Herramientas y marcos</p>
-            <ul class="t-chips"><li><i class="bi bi-code" aria-hidden="true"></i>Mermaid</li><li><i class="bi bi-pencil-square" aria-hidden="true"></i>draw.io</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Arc42</li><li><i class="bi bi-journal-check" aria-hidden="true"></i>ADR</li><li><i class="bi bi-journal-text" aria-hidden="true"></i>Obsidian</li></ul>
+            <ul class="t-chips"><li><i class="bi bi-code" aria-hidden="true"></i>Mermaid</li><li><i class="bi bi-pencil-square" aria-hidden="true"></i>draw.io</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Arc42</li><li><i class="bi bi-journal-check" aria-hidden="true"></i>ADR</li><li><img src="assets/ia/obsidian.svg" width="14" height="14" alt="" />Obsidian</li></ul>
           </div>
           <figure class="t-dia" data-spec aria-label="Ejemplos de diagramas de arquitectura">
             <figcaption>
@@ -320,7 +320,7 @@
               <div>
                 <h3>Arquitecto de soluciones</h3>
                 <p class="t-tech">AWS, Terraform, Java 21, Spring Boot, Okta</p>
-                <ul class="t-points"><li>Diseño y valido arquitecturas en la nube y en infraestructura local.</li><li>Diseñé la arquitectura de una solución RPA en AWS y participé en la migración de sistemas críticos entre centros de datos.</li><li>Entregué estándares para microservicios y microfrontends, y reviso soluciones de autenticación con SSO.</li></ul>
+                <ul class="t-points"><li>Diseño y valido arquitecturas en la nube y en infraestructura local.</li><li>Diseñé la arquitectura de una solución RPA en AWS y participé en la migración de sistemas críticos entre centros de datos.</li><li>Entregué estándares para microservicios y microfrontends, y reviso soluciones de autenticación con SSO.</li><li>Promoví e implementé la orden de implementación (OIC) para desarrollar microservicios con IA.</li></ul>
               </div>
             </li>
             <li>
@@ -364,12 +364,27 @@
           <li><span class="t-flow-n"><i class="bi bi-patch-check" aria-hidden="true"></i></span><h3>Probar</h3><p>Genero y completo pruebas unitarias y de integración.</p></li>
           <li><span class="t-flow-n"><i class="bi bi-person-check" aria-hidden="true"></i></span><h3>Revisar</h3><p>Valido cada cambio y los criterios de aceptación antes de pasarlo a producción.</p></li>
         </ol>
+        <div class="t-know">
+          <article class="t-know-card">
+            <span class="t-flow-n"><i class="bi bi-list-ol" aria-hidden="true"></i></span>
+            <h3>Orden de implementación (OIC)</h3>
+            <p>Promoví e implementé este método para desarrollar microservicios con IA. Divide cada servicio en fases y el agente trabaja una a la vez, sin avanzar hasta cumplir los criterios de cierre.</p>
+            <ul class="t-chips"><li><i class="bi bi-signpost" aria-hidden="true"></i>Fases guiadas</li><li><i class="bi bi-check2-square" aria-hidden="true"></i>Definition of Done</li><li><i class="bi bi-bar-chart" aria-hidden="true"></i>Avance medible</li></ul>
+          </article>
+          <article class="t-know-card">
+            <span class="t-flow-n"><img src="assets/ia/obsidian.svg" width="20" height="20" alt="" /></span>
+            <h3>Cerebro de conocimiento con Obsidian</h3>
+            <p>Trabajo con bases de conocimiento en Markdown que reúnen normas, decisiones y código de referencia. Sirven para entregar el relevo de un proyecto a otro equipo y para dar contexto a los agentes de IA.</p>
+            <ul class="t-chips"><li><i class="bi bi-people" aria-hidden="true"></i>Relevo de proyectos</li><li><i class="bi bi-journal-text" aria-hidden="true"></i>Markdown</li><li><i class="bi bi-robot" aria-hidden="true"></i>Contexto para agentes</li></ul>
+          </article>
+        </div>
         <div class="t-ai-grid">
           <div class="t-spec" data-spec>
             <div class="t-spec-bar">
               <div class="t-tabs" role="tablist" aria-label="Ejemplos de configuración de IA">
                 <button type="button" role="tab" id="tab-rule" aria-controls="spec-rule" aria-selected="true">Rule</button>
                 <button type="button" role="tab" id="tab-skill" aria-controls="spec-skill" aria-selected="false" tabindex="-1">Skill</button>
+                <button type="button" role="tab" id="tab-oic" aria-controls="spec-oic" aria-selected="false" tabindex="-1">OIC</button>
               </div>
               <span class="t-spec-tag">Ejemplo</span>
             </div>
@@ -399,6 +414,17 @@
 4. Agrega pruebas del caso exitoso y de los errores.
 5. Ejecuta el build y reporta el resultado.</code></pre>
             </div>
+            <div class="t-spec-pane" role="tabpanel" id="spec-oic" aria-labelledby="tab-oic" tabindex="0" hidden>
+              <p>La <strong>OIC</strong> es el plan por fases que guía al agente y permite medir el avance de cada microservicio.</p>
+              <code class="t-spec-file">docs/orden-implementacion.md</code>
+              <pre><code><span class="k">Fase 1</span>  Alcance y contrato de la API      [x]
+<span class="k">Fase 2</span>  Dominio y puertos                 [x]
+<span class="k">Fase 3</span>  Casos de uso                      [ ]
+<span class="k">Fase 4</span>  Adaptadores de entrada y salida   [ ]
+<span class="k">Fase 5</span>  Pruebas, Docker y SonarQube       [ ]
+<span class="k">Fase 6</span>  Integración y despliegue          [ ]
+<span class="c"># Haz solo la fase 3 y reporta su DoD.</span></code></pre>
+            </div>
           </div>
           <div class="t-qa">
             <h3>Controles de calidad</h3>
@@ -426,7 +452,7 @@
           <div><dt><i class="devicon-apachekafka-plain" aria-hidden="true"></i>Integración y seguridad</dt><dd class="t-subs"><div class="t-sub-stack"><p>Integración</p><ul class="t-chips"><li class="t-core"><i class="bi bi-hdd-network" aria-hidden="true"></i>REST</li><li class="t-core"><i class="devicon-swagger-plain" aria-hidden="true"></i>OpenAPI</li><li class="t-core"><i class="devicon-apachekafka-plain" aria-hidden="true"></i>Kafka</li><li><i class="bi bi-filetype-xml" aria-hidden="true"></i>SOAP / WCF</li><li><i class="bi bi-plug" aria-hidden="true"></i>OpenFeign</li><li><i class="bi bi-shield-plus" aria-hidden="true"></i>Resilience4j</li></ul></div><div class="t-sub-stack"><p>Seguridad</p><ul class="t-chips"><li><img class="fo-brand-mono" src="assets/brand/stack/jwt.svg" width="14" height="14" alt="" />JWT</li><li><i class="devicon-okta-plain" aria-hidden="true"></i>Okta / SSO</li><li><i class="devicon-spring-plain" aria-hidden="true"></i>Spring Security</li></ul></div></dd></div>
           <div><dt><i class="bi bi-database" aria-hidden="true"></i>Datos</dt><dd class="t-subs"><div class="t-sub-stack"><p>SQL</p><ul class="t-chips"><li class="t-core"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i>SQL Server</li><li><i class="devicon-oracle-plain" aria-hidden="true"></i>Oracle</li><li><i class="devicon-sqlite-plain" aria-hidden="true"></i>SQLite</li><li><i class="devicon-dotnetcore-plain" aria-hidden="true"></i>EF Core</li><li><i class="devicon-hibernate-plain" aria-hidden="true"></i>JPA / Hibernate</li></ul></div><div class="t-sub-stack"><p>NoSQL</p><ul class="t-chips"><li><i class="devicon-mongodb-plain" aria-hidden="true"></i>MongoDB</li><li><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i>DocumentDB</li><li><i class="devicon-spring-plain" aria-hidden="true"></i>Spring Data MongoDB</li></ul></div><div class="t-sub-stack"><p>ETL y reportes</p><ul class="t-chips"><li><i class="bi bi-arrow-left-right" aria-hidden="true"></i>ETL / SSIS</li><li><i class="devicon-pandas-plain" aria-hidden="true"></i>pandas</li><li><i class="bi bi-bar-chart-fill" aria-hidden="true"></i>Tableau</li></ul></div></dd></div>
           <div><dt><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i>Nube y entrega</dt><dd class="t-subs"><div class="t-sub-stack"><p>AWS</p><ul class="t-chips"><li class="t-core"><i class="bi bi-box-seam" aria-hidden="true"></i>ECS Fargate</li><li><i class="bi bi-hdd" aria-hidden="true"></i>EC2</li><li><i class="bi bi-disc" aria-hidden="true"></i>AMI</li><li><i class="bi bi-boxes" aria-hidden="true"></i>ECR</li><li><i class="bi bi-lightning" aria-hidden="true"></i>Lambda</li><li><i class="bi bi-bucket" aria-hidden="true"></i>S3</li><li><i class="bi bi-database" aria-hidden="true"></i>RDS</li><li><i class="bi bi-braces" aria-hidden="true"></i>DocumentDB</li><li><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Glue</li><li><i class="bi bi-person-lock" aria-hidden="true"></i>IAM</li><li><i class="bi bi-stack" aria-hidden="true"></i>CloudFormation</li></ul></div><div class="t-sub-stack"><p>Infraestructura</p><ul class="t-chips"><li class="t-core"><i class="devicon-terraform-plain" aria-hidden="true"></i>Terraform</li><li><i class="devicon-docker-plain" aria-hidden="true"></i>Docker</li><li><i class="devicon-githubactions-plain" aria-hidden="true"></i>GitHub Actions</li><li><i class="devicon-gitlab-plain" aria-hidden="true"></i>Git / GitLab</li><li><i class="bi bi-calculator" aria-hidden="true"></i>Estimación de costos</li></ul></div></dd></div>
-          <div><dt><i class="devicon-sonarqube-plain" aria-hidden="true"></i>Calidad y método</dt><dd class="t-subs"><div class="t-sub-stack"><p>Calidad</p><ul class="t-chips"><li class="t-core"><i class="devicon-sonarqube-plain" aria-hidden="true"></i>SonarQube</li><li><i class="devicon-junit-plain" aria-hidden="true"></i>JUnit</li><li><i class="bi bi-check2-square" aria-hidden="true"></i>xUnit</li><li><i class="devicon-pytest-plain" aria-hidden="true"></i>pytest</li><li><i class="bi bi-braces" aria-hidden="true"></i>WireMock</li><li><i class="bi bi-box" aria-hidden="true"></i>Testcontainers</li></ul></div><div class="t-sub-stack"><p>Método</p><ul class="t-chips"><li class="t-core"><i class="bi bi-people" aria-hidden="true"></i>Liderazgo técnico</li><li><i class="bi bi-eye" aria-hidden="true"></i>Revisión de código</li><li><i class="bi bi-kanban" aria-hidden="true"></i>Scrum / Kanban</li></ul></div></dd></div>
+          <div><dt><i class="devicon-sonarqube-plain" aria-hidden="true"></i>Calidad y método</dt><dd class="t-subs"><div class="t-sub-stack"><p>Calidad</p><ul class="t-chips"><li class="t-core"><i class="devicon-sonarqube-plain" aria-hidden="true"></i>SonarQube</li><li><i class="devicon-junit-plain" aria-hidden="true"></i>JUnit</li><li><i class="bi bi-check2-square" aria-hidden="true"></i>xUnit</li><li><i class="devicon-pytest-plain" aria-hidden="true"></i>pytest</li><li><i class="bi bi-braces" aria-hidden="true"></i>WireMock</li><li><i class="bi bi-box" aria-hidden="true"></i>Testcontainers</li></ul></div><div class="t-sub-stack"><p>Método</p><ul class="t-chips"><li class="t-core"><i class="bi bi-people" aria-hidden="true"></i>Liderazgo técnico</li><li class="t-core"><i class="bi bi-list-ol" aria-hidden="true"></i>Orden de implementación (OIC)</li><li><i class="bi bi-eye" aria-hidden="true"></i>Revisión de código</li><li><img src="assets/ia/obsidian.svg" width="14" height="14" alt="" />Obsidian</li><li><i class="bi bi-kanban" aria-hidden="true"></i>Scrum / Kanban</li></ul></div></dd></div>
         </dl>
       </section>
 
@@ -593,6 +619,6 @@
     </div>
 
     <script src="assets/js/site.js"></script>
-    <script src="assets/js/demo.js?v=10"></script>
+    <script src="assets/js/demo.js?v=11"></script>
   </body>
 </html>

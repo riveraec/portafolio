@@ -344,6 +344,12 @@ html[data-theme="dark"] .t-tools img:is([src*="githubcopilot"], [src*="openai"])
 .t-flow li:last-child .t-flow-n { background: var(--t-blue); color: #fff; }
 .t-flow h3 { font-size: 1rem; font-weight: 700; margin-bottom: .25rem; }
 .t-flow p { font-size: .88rem; line-height: 1.45; color: var(--t-soft); }
+.t-know { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 1rem; }
+.t-know-card { display: flex; flex-direction: column; padding: 1.4rem 1.5rem; border: 1px solid var(--t-line); border-radius: 18px; background: var(--t-card); box-shadow: var(--t-lift); }
+.t-know-card .t-flow-n { width: 2.5rem; height: 2.5rem; }
+.t-know-card h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.015em; }
+.t .t-know-card p { margin: .5rem 0 1rem; font-size: .94rem; line-height: 1.55; color: var(--t-soft); text-wrap: pretty; }
+.t .t-know-card .t-chips { margin-top: auto; }
 .t-ai-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; }
 .t-spec { border: 1px solid var(--t-sec-line); border-radius: 18px; background: var(--t-sec); overflow: hidden; }
 .t-spec-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1rem; border-bottom: 1px solid var(--t-line); }
@@ -482,7 +488,7 @@ html[data-theme="dark"] .fo-repo-chip img.fo-brand-mono { filter: invert(1); }
   .t .t-flow { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .t-flow li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; padding: .9rem 2.5rem .6rem 0; }
   .t-flow-n { grid-row: span 2; margin: 0; }
-  .t-ai-grid { grid-template-columns: minmax(0, 1fr); }
+  .t-ai-grid, .t-know { grid-template-columns: minmax(0, 1fr); }
   .t .t-pipe { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
   .t-pipe li, .t-pipe li:nth-child(n) { min-height: 0; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 1rem; }
   .t-pipe span { text-align: right; }
@@ -516,10 +522,10 @@ html[data-theme="dark"] .fo-repo-chip img.fo-brand-mono { filter: invert(1); }
   .t .t-logos { gap: .75rem 1.1rem; }
   .t-run li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .t-caps { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-  .t-dia figcaption { flex-wrap: wrap; gap: .5rem; padding: .7rem; }
-  .t-dia .t-spec-tag { order: -1; }
-  .t-dia .t-tabs { flex: 1 1 100%; }
-  .t-dia .t-tabs button { flex: 1; padding-inline: .4rem; }
+  .t-dia figcaption, .t-spec-bar { flex-wrap: wrap; gap: .5rem; padding: .7rem; }
+  .t-spec-tag { order: -1; }
+  .t-tabs { flex: 1 1 100%; }
+  .t-tabs button { flex: 1; padding-inline: .4rem; }
   .t-seq-head span { font-size: .68rem; }
   .t-msg { font-size: .66rem; }
   .t-c4-box .t-c4-row { flex-direction: column; gap: .25rem; }
@@ -541,7 +547,7 @@ html[data-theme="dark"] .fo-repo-chip img.fo-brand-mono { filter: invert(1); }
   .t-contact li > span { grid-column: 1 / -1; }
   .fo-foot a { margin: 0 1.1rem 0 0; }
   .fo-repo { padding: 1.15rem; }
-  .t-spec-pane, .t-qa { padding: 1.1rem; }
+  .t-spec-pane, .t-qa, .t-know-card { padding: 1.1rem; }
   .t-h3 { font-size: 1.25rem; gap: .6rem; }
   .t-h3 i { width: 2.25rem; height: 2.25rem; }
   .fo-fab-launcher { justify-content: center; width: 48px; height: 48px; padding: 0; font-size: 1.15rem; transition: background .15s, opacity .2s, transform .2s, visibility .2s; }
