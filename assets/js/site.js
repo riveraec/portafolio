@@ -1,28 +1,24 @@
 (function () {
-  var key = "fo-theme";
+  var key = "fo-theme-v2";
   var root = document.documentElement;
   var btn = document.getElementById("fo-theme-toggle");
-
-  function currentTheme() {
-    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  }
 
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
     localStorage.setItem(key, theme);
-    if (btn) {
-      btn.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
-      );
-    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0b0c" : "#f7f8fa");
+    if (btn) btn.setAttribute("aria-label", theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
   }
-
   if (btn) {
     btn.addEventListener("click", function () {
-      setTheme(currentTheme() === "dark" ? "light" : "dark");
+      // Evita que botones y bordes queden a medio camino al cambiar de tema.
+      root.classList.add("t-switching");
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      void root.offsetWidth;
+      requestAnimationFrame(function () { root.classList.remove("t-switching"); });
     });
-    setTheme(currentTheme());
+    setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
   }
 
   // Entrada suave al scroll / carga (respeta reduced-motion).
@@ -223,7 +219,7 @@
     }
   });
 
-  // Floating contact widget (Web3Forms).
+  // Contacto flotante (Web3Forms).
   (function setupContactFab() {
     var root = document.querySelector("[data-fo-fab]");
     if (!root) return;

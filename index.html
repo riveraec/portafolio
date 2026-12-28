@@ -5,672 +5,481 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Portafolio de Efrain Rivera Cadena — desarrollador backend (Java, C#, Python, Node.js). APIs, SQL e integración. CDMX o remoto."
+      content="Portafolio de Efrain Rivera Cadena, arquitecto de soluciones que diseña e implementa. Arquitectura, integración, AWS, Java, .NET e IA. CDMX o remoto."
     />
-    <meta name="theme-color" content="#0c8fc4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b121c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0b0c" />
     <meta name="author" content="Efrain Rivera Cadena" />
-    <title>Efrain Rivera Cadena — Portafolio</title>
+    <title>Efrain Rivera Cadena — Arquitecto de soluciones</title>
     <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.jpg" />
     <link rel="manifest" href="site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:url" content="https://riveraec.github.io/portafolio/" />
-    <meta property="og:title" content="Efrain Rivera Cadena — Portafolio" />
+    <meta property="og:title" content="Efrain Rivera Cadena — Arquitecto de soluciones" />
     <meta
       property="og:description"
-      content="Desarrollador backend · Java · .NET · Python · Node. APIs, SQL e integración. CDMX o remoto."
+      content="Arquitecto de soluciones que diseña e implementa. Arquitectura, integración, AWS e IA. CDMX o remoto."
     />
     <meta property="og:image" content="https://riveraec.github.io/portafolio/assets/brand/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Efrain Rivera Cadena, arquitecto de soluciones" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Efrain Rivera Cadena — Portafolio" />
+    <meta name="twitter:title" content="Efrain Rivera Cadena — Arquitecto de soluciones" />
     <meta
       name="twitter:description"
-      content="Desarrollador backend · Java · .NET · Python · Node. APIs, SQL e integración."
+      content="Arquitecto de soluciones que diseña e implementa. Arquitectura, integración, AWS e IA."
     />
     <meta name="twitter:image" content="https://riveraec.github.io/portafolio/assets/brand/og-image.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/fonts/font.css" />
     <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" rel="stylesheet" />
     <script>
       (function () {
-        var key = "fo-theme";
-        var saved = localStorage.getItem(key);
-        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
+        var saved = localStorage.getItem("fo-theme-v2");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
       })();
     </script>
-    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/site.css?v=12" />
   </head>
-  <body>
-    <a class="fo-skip visually-hidden-focusable btn btn-fo position-absolute top-0 start-0 m-2" href="#contenido"
-      >Saltar al contenido</a
-    >
-
-    <nav class="fo-nav" aria-label="Secciones">
-      <div class="container fo-nav-inner">
-        <a class="fo-brand" href="index.html" title="Inicio">
-          <img src="assets/brand/brand-mark.svg" width="32" height="32" alt="" />
-          <span class="fo-brand-name">Efrain Rivera</span>
-        </a>
-        <div class="fo-nav-scroll">
-          <a href="#trayectoria">Trayectoria</a>
+  <body class="t">
+    <a class="fo-skip t-btn" href="#contenido">Saltar al contenido</a>
+    <header class="t-nav" data-nav>
+      <div class="t-wrap t-nav-in">
+        <a class="t-brand" href="index.html">Efrain Rivera</a>
+        <nav class="fo-nav-scroll t-links" id="t-links" aria-label="Secciones">
+          <a href="#capacidades">Capacidades</a>
           <a href="#proyectos">Proyectos</a>
-          <a href="#formacion">Formación</a>
-          <a href="#stack">Stack</a>
+          <a href="#trayectoria">Trayectoria</a>
           <a href="#ia">IA</a>
+          <a href="#stack">Habilidades</a>
           <a href="#contacto">Contacto</a>
-        </div>
-        <div class="fo-nav-actions">
-          <a
-            class="fo-cv-btn"
-            href="assets/cv/Efrain_Rivera_CV.pdf"
-            download="Efrain_Rivera_CV.pdf"
-            title="Descargar CV (PDF)"
-          >
-            <i class="bi bi-download" aria-hidden="true"></i>
-            <span class="fo-cv-short">CV</span>
-            <span class="fo-cv-long">Descargar CV</span>
-          </a>
-          <button
-            type="button"
-            class="fo-theme-btn"
-            id="fo-theme-toggle"
-            aria-label="Cambiar tema claro u oscuro"
-            title="Tema"
-          >
-            <i class="bi bi-moon-stars icon-moon" aria-hidden="true"></i>
-            <i class="bi bi-sun icon-sun" aria-hidden="true"></i>
-          </button>
-        </div>
+        </nav>
+        <a class="t-cv" href="assets/cv/Efrain_Rivera_CV.pdf" download="Efrain_Rivera_CV.pdf"><i class="bi bi-download" aria-hidden="true"></i><span>Descargar CV</span></a>
+        <button type="button" class="t-theme" id="fo-theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <i class="bi bi-moon icon-moon" aria-hidden="true"></i>
+          <i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="t-burger" data-burger aria-expanded="false" aria-controls="t-links" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button>
       </div>
-    </nav>
+    </header>
 
     <main id="contenido">
-      <header class="fo-hero container py-5">
-        <div class="fo-hero-grid">
-          <div class="fo-hero-copy">
-            <span class="fo-chip"><i class="bi bi-geo-alt" aria-hidden="true"></i> CDMX · híbrido / remoto</span>
-            <h1 class="fo-h1 mt-3 mb-2">Efrain Rivera Cadena</h1>
-            <p class="fo-hero-role text-secondary mb-2">Desarrollador backend · Java · .NET · Python · Node</p>
-            <p class="fo-hero-lead text-secondary mb-3">
-              Más de 6 años en APIs e integración en sector financiero. Desde jun 2025: arquitectura CAS con foco en
-              implementación backend (Java 21 / Spring Boot).
+      <section class="t-hero" aria-labelledby="t-name">
+        <div class="t-wrap t-hero-in">
+          <div class="t-hero-copy">
+            <div class="t-hero-id">
+              <img class="t-avatar" src="assets/brand/avatar.jpg" width="104" height="104" alt="Efrain Rivera Cadena" />
+              <a class="t-open" href="#contacto"><span class="fo-contact-dot" aria-hidden="true"></span>Disponible para entrevistas</a>
+            </div>
+            <h1 class="ts-title" id="t-name">Efrain Rivera Cadena</h1>
+            <p class="t-hero-lead">Diseño e implemento <strong>soluciones de software</strong> que resisten en producción.</p>
+            <p class="t-hero-sub">Soy arquitecto de soluciones y tengo más de 6 años de experiencia en desarrollo de software. Defino la arquitectura, la documento y también la construyo, con la IA como apoyo en todo el ciclo.</p>
+            <p class="t-hero-meta"><span>Arquitectura, integración, nube e IA</span><span>CDMX, híbrido o remoto</span></p>
+            <div class="t-hero-act">
+              <a class="t-btn" href="#capacidades">Ver mis capacidades</a>
+              <a class="t-ghost" href="#contacto">Contactar</a>
+              <span class="t-icons">
+                <a href="https://github.com/riveraec" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/riveraec/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+              </span>
+            </div>
+          </div>
+          <div class="t-demo" data-demo>
+            <div class="t-demo-head">
+              <code>POST /api/mensajes</code>
+              <span class="t-code" data-code>202</span>
+            </div>
+            <ol class="t-steps">
+              <li data-step="0"><i class="bi bi-hdd-network" aria-hidden="true"></i>API</li>
+              <li data-step="1"><i class="bi bi-list-ol" aria-hidden="true"></i>Cola</li>
+              <li data-step="2"><i class="bi bi-gear" aria-hidden="true"></i>Worker</li>
+            </ol>
+            <div class="t-out" aria-live="polite">
+              <p class="t-state">Estado <strong data-state>Procesado</strong></p>
+              <p class="t-explain" data-explain>La API respondió de inmediato y el worker terminó el trabajo.</p>
+            </div>
+            <div class="t-demo-ctl" role="group" aria-label="Ejemplo de mensajes-api">
+              <button type="button" data-run="hola" aria-pressed="true">Enviar “hola”</button>
+              <button type="button" data-run="fallar" aria-pressed="false">Enviar “fallar”</button>
+              <button type="button" data-run="repetir" aria-pressed="false">Repetir el id</button>
+            </div>
+            <p class="t-note">Esta demo simula el comportamiento de <a href="https://github.com/riveraec/mensajes-api" target="_blank" rel="noopener">mensajes-api</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="t-proof" aria-label="Resumen de experiencia">
+        <div class="t-wrap">
+          <dl class="t-stats">
+            <div><dt>Años de experiencia</dt><dd><span data-count="6">6</span>+</dd></div>
+            <div><dt>Iniciativas de arquitectura validadas</dt><dd><span data-count="3">3</span>+</dd></div>
+            <div><dt>Personas en el equipo que lideré</dt><dd><span data-count="5">5</span></dd></div>
+            <div><dt>Cobertura en SonarQube</dt><dd><span data-count="80">80</span>%+</dd></div>
+          </dl>
+          <ul class="t-logos" aria-label="Tecnologías principales">
+            <li><i class="devicon-java-plain" aria-hidden="true"></i>Java 21</li>
+            <li><i class="devicon-spring-plain" aria-hidden="true"></i>Spring Boot</li>
+            <li><i class="devicon-dotnetcore-plain" aria-hidden="true"></i>.NET</li>
+            <li><i class="devicon-python-plain" aria-hidden="true"></i>Python</li>
+            <li><i class="devicon-nodejs-plain" aria-hidden="true"></i>Node.js</li>
+            <li><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i>AWS</li>
+            <li><i class="devicon-terraform-plain" aria-hidden="true"></i>Terraform</li>
+            <li><i class="devicon-apachekafka-plain" aria-hidden="true"></i>Kafka</li>
+            <li><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i>SQL Server</li>
+            <li><i class="devicon-mongodb-plain" aria-hidden="true"></i>MongoDB</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="capacidades" class="t-wrap t-sec">
+        <div class="t-head">
+          <h2 class="ts-title t-h2">Capacidades</h2>
+          <p class="t-lead">Acompaño una solución completa, desde entender la necesidad del negocio hasta dejarla funcionando.</p>
+        </div>
+        <div class="t-caps">
+          <article class="t-cap"><i class="bi bi-diagram-3" aria-hidden="true"></i><h3>Arquitectura de soluciones</h3><p>Defino cómo se estructura un sistema, qué componentes necesita y por qué se toma cada decisión.</p></article>
+          <article class="t-cap"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><h3>Integración de sistemas</h3><p>Conecto servicios con APIs REST, SOAP y eventos, y modernizo sistemas heredados.</p></article>
+          <article class="t-cap"><i class="bi bi-cloud" aria-hidden="true"></i><h3>Nube e infraestructura</h3><p>Diseño soluciones en AWS y defino su infraestructura como código con Terraform.</p></article>
+          <article class="t-cap"><i class="bi bi-code-slash" aria-hidden="true"></i><h3>Desarrollo de punta a punta</h3><p>Construyo el backend y el acceso a datos SQL y NoSQL, y también trabajo con interfaces web.</p></article>
+          <article class="t-cap"><i class="bi bi-shield-check" aria-hidden="true"></i><h3>Seguridad y calidad</h3><p>Reviso la autenticación con SSO y mantengo estándares de pruebas y cobertura.</p></article>
+          <article class="t-cap"><i class="bi bi-people" aria-hidden="true"></i><h3>Liderazgo técnico</h3><p>Coordino equipos, reviso código y establezco estándares de desarrollo.</p></article>
+        </div>
+        <div class="t-arch">
+          <div class="t-arch-copy">
+            <h3>Diagramas para certificar arquitecturas</h3>
+            <p>Documento cada solución con los diagramas que revisan los equipos de seguridad y operaciones antes de aprobarla. Así se ve cómo se conectan sus partes, por dónde viajan los datos y qué cambia frente al sistema actual.</p>
+            <p class="t-arch-label">Tipos de diagrama</p>
+            <ul class="t-chips"><li><i class="bi bi-diagram-2" aria-hidden="true"></i>Modelo C4</li><li><i class="bi bi-bullseye" aria-hidden="true"></i>Contexto</li><li><i class="bi bi-layers" aria-hidden="true"></i>Componentes por capas</li><li><i class="bi bi-share" aria-hidden="true"></i>Integraciones</li><li><i class="bi bi-arrow-down-up" aria-hidden="true"></i>Flujo y secuencia</li><li><i class="bi bi-hdd-network" aria-hidden="true"></i>Red</li><li><i class="bi bi-shield-check" aria-hidden="true"></i>Alta disponibilidad</li><li><i class="bi bi-arrow-left-right" aria-hidden="true"></i>As-Is / To-Be</li></ul>
+            <p class="t-arch-label">Herramientas y marcos</p>
+            <ul class="t-chips"><li><i class="bi bi-code" aria-hidden="true"></i>Mermaid</li><li><i class="bi bi-pencil-square" aria-hidden="true"></i>draw.io</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Arc42</li><li><i class="bi bi-journal-check" aria-hidden="true"></i>ADR</li><li><i class="bi bi-journal-text" aria-hidden="true"></i>Obsidian</li></ul>
+          </div>
+          <figure class="t-dia" data-spec aria-label="Ejemplos de diagramas de arquitectura">
+            <figcaption>
+              <div class="t-tabs" role="tablist" aria-label="Tipo de diagrama"><button type="button" role="tab" id="tab-c4" aria-controls="dia-c4" aria-selected="true">C4</button><button type="button" role="tab" id="tab-capas" aria-controls="dia-capas" aria-selected="false" tabindex="-1">Capas</button><button type="button" role="tab" id="tab-seq" aria-controls="dia-seq" aria-selected="false" tabindex="-1">Secuencia</button></div>
+              <span class="t-spec-tag">Ejemplo</span>
+            </figcaption>
+            <div class="t-dia-body" role="tabpanel" id="dia-c4" aria-labelledby="tab-c4" tabindex="0">
+              <div class="t-c4">
+                <div class="t-c4-row"><span class="t-node"><i class="bi bi-person" aria-hidden="true"></i>Usuario</span></div>
+                <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                <div class="t-c4-box"><span class="t-layer-n">Sistema de solicitudes · Contenedores</span>
+                  <div class="t-c4-row"><span class="t-node"><i class="bi bi-window" aria-hidden="true"></i>Portal web</span><i class="bi bi-arrow-right t-c4-arrow" aria-hidden="true"></i><span class="t-node t-node-main"><i class="bi bi-box" aria-hidden="true"></i>API</span><i class="bi bi-arrow-right t-c4-arrow" aria-hidden="true"></i><span class="t-node"><i class="bi bi-database" aria-hidden="true"></i>Base de datos</span></div>
+                </div>
+                <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                <div class="t-c4-row"><span class="t-node t-node-ext"><i class="bi bi-key" aria-hidden="true"></i>Proveedor de identidad</span><span class="t-node t-node-ext"><i class="bi bi-globe" aria-hidden="true"></i>Sistema externo</span></div>
+              </div>
+            </div>
+            <div class="t-dia-body" role="tabpanel" id="dia-capas" aria-labelledby="tab-capas" tabindex="0" hidden>
+                <div class="t-layer"><span class="t-layer-n">Presentación</span><div><span class="t-node"><i class="bi bi-window" aria-hidden="true"></i>Portal web</span><span class="t-node"><i class="bi bi-phone" aria-hidden="true"></i>App móvil</span></div></div>
+                <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                <div class="t-layer"><span class="t-layer-n">Acceso</span><div><span class="t-node"><i class="bi bi-shield-lock" aria-hidden="true"></i>API Gateway</span><span class="t-node"><i class="bi bi-key" aria-hidden="true"></i>SSO</span></div></div>
+                <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                <div class="t-layer"><span class="t-layer-n">Aplicación</span><div><span class="t-node t-node-main"><i class="bi bi-box" aria-hidden="true"></i>Microservicio</span><span class="t-node"><i class="bi bi-broadcast" aria-hidden="true"></i>Eventos</span><span class="t-node"><i class="bi bi-plug" aria-hidden="true"></i>Integración</span></div></div>
+                <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                <div class="t-layer"><span class="t-layer-n">Datos</span><div><span class="t-node"><i class="bi bi-database" aria-hidden="true"></i>SQL</span><span class="t-node"><i class="bi bi-braces" aria-hidden="true"></i>NoSQL</span></div></div>
+            </div>
+            <div class="t-dia-body" role="tabpanel" id="dia-seq" aria-labelledby="tab-seq" tabindex="0" hidden>
+              <div class="t-seq-head"><span>Cliente</span><span>API</span><span>Servicio</span><span>Datos</span></div>
+              <ol class="t-seq">
+                <li class="t-msg" style="--a:0;--b:1"><span>Envía solicitud</span></li>
+                <li class="t-msg" style="--a:1;--b:2"><span>Procesa</span></li>
+                <li class="t-msg" style="--a:2;--b:3"><span>Guarda</span></li>
+                <li class="t-msg t-msg-back t-msg-ret" style="--a:2;--b:3"><span>Confirma</span></li>
+                <li class="t-msg t-msg-back t-msg-ret" style="--a:1;--b:2"><span>Devuelve id</span></li>
+                <li class="t-msg t-msg-back t-msg-ret" style="--a:0;--b:1"><span>Responde 201</span></li>
+              </ol>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="casos" class="t-wrap t-sec">
+        <div class="t-head t-head-row">
+          <div>
+            <h2 class="ts-title t-h2">Casos de trabajo</h2>
+            <p class="t-lead">Estos son algunos de los problemas reales que he resuelto en el sector financiero.</p>
+          </div>
+          <a class="t-link" href="#trayectoria">Ver trayectoria</a>
+        </div>
+        <div class="t-works">
+          <article class="t-work">
+            <h3 class="t-work-title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Modernización de servicios heredados</h3>
+            <dl>
+              <div><dt>Problema</dt><dd>Había que renovar servicios heredados sin afectar a los sistemas que ya los consumían.</dd></div>
+              <div><dt>Solución</dt><dd>Los llevé a Java y Spring Boot conservando la compatibilidad con esos consumidores.</dd></div>
+              <div class="t-work-res"><dt>Resultado</dt><dd>Los servicios funcionan sobre una base actual y sus consumidores siguen operando sin cambios.</dd></div>
+            </dl>
+            <p class="t-tech">Java 21, Spring Boot, REST, SOAP</p>
+          </article>
+          <article class="t-work">
+            <h3 class="t-work-title"><i class="bi bi-boxes" aria-hidden="true"></i>Base común para microservicios</h3>
+            <dl>
+              <div><dt>Problema</dt><dd>El equipo necesitaba una forma común de construir microservicios e integrarlos con otros sistemas.</dd></div>
+              <div><dt>Solución</dt><dd>Diseñé un manual de estándares para microservicios y microfrontends, y creé bibliotecas y arquetipos en Java 21 para clientes REST y SOAP.</dd></div>
+              <div class="t-work-res"><dt>Resultado</dt><dd>El equipo cuenta con estándares y una base reutilizable para nuevos servicios.</dd></div>
+            </dl>
+            <p class="t-tech">Java 21, Spring Boot, Gradle, OpenFeign, OpenAPI</p>
+          </article>
+          <article class="t-work">
+            <h3 class="t-work-title"><i class="bi bi-broadcast" aria-hidden="true"></i>Integración de datos con eventos</h3>
+            <dl>
+              <div><dt>Problema</dt><dd>Había que recibir de forma continua los datos de sucursales, geografía y clientes que publicaban otros sistemas.</dd></div>
+              <div><dt>Solución</dt><dd>Integré el consumo de esos eventos con Kafka y usé cifras de control para dar seguimiento a lo procesado.</dd></div>
+              <div class="t-work-res"><dt>Resultado</dt><dd>Los datos se reciben por eventos y las cifras de control permiten verificar lo procesado.</dd></div>
+            </dl>
+            <p class="t-tech">Kafka, consumo de eventos, cifras de control</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="proyectos" class="t-wrap t-sec">
+        <div class="t-head">
+          <h2 class="ts-title t-h2">Proyectos personales</h2>
+          <p class="t-lead">Estos son algunos de los proyectos que he construido para practicar y mostrar cómo resuelvo problemas técnicos. Varios de ellos garantizan que, si una operación se repite, el resultado no se duplique.</p>
+        </div>
+
+        <article class="t-case">
+          <div class="t-case-copy">
+            <h3 class="ts-title t-h3"><i class="devicon-dotnetcore-plain" aria-hidden="true"></i>mensajes-api</h3>
+            <p>Es la API de la demo de la portada. Separa la recepción del procesamiento para responder de inmediato y guarda cada mensaje en SQLite.</p>
+            <p class="t-tech">.NET 8, EF Core, Channel, BackgroundService, SQLite, Swagger, xUnit</p>
+            <a class="t-link" href="https://github.com/riveraec/mensajes-api" target="_blank" rel="noopener" aria-label="Ver mensajes-api en GitHub">Ver en GitHub<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <ol class="t-run" aria-label="Recorrido de un mensaje en mensajes-api">
+            <li><strong>POST</strong><span>Valida el cuerpo y guarda el mensaje como Pendiente.</span></li>
+            <li><strong>202</strong><span>Responde sin esperar el procesamiento.</span></li>
+            <li><strong>Channel</strong><span>Encola solo el id del mensaje.</span></li>
+            <li><strong>Worker</strong><span>Procesa en segundo plano y actualiza el estado.</span></li>
+            <li><strong>GET</strong><span>Consulta por id el estado actual en SQLite.</span></li>
+          </ol>
+        </article>
+
+        <article class="t-case t-case-rev">
+          <div class="t-case-copy">
+            <h3 class="ts-title t-h3"><i class="devicon-nodejs-plain" aria-hidden="true"></i>eventos-api</h3>
+            <p>Es una API en Express que recibe webhooks. Valida cada JSON con Zod, lo guarda en SQLite y evita procesar dos veces el mismo evento.</p>
+            <p class="t-tech">Node.js, Express, Zod, SQLite, Docker, GitHub Actions</p>
+            <a class="t-link" href="https://github.com/riveraec/eventos-api" target="_blank" rel="noopener" aria-label="Ver eventos-api en GitHub">Ver en GitHub<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="t-pair">
+            <div class="t-resp">
+              <span class="t-big">201</span>
+              <code>POST /eventos</code>
+              <p>La primera vez que llega un id, el evento se crea.</p>
+            </div>
+            <div class="t-resp t-resp-alt">
+              <span class="t-big">200</span>
+              <code>POST /eventos</code>
+              <p>Si se reenvía el mismo id, no se procesa otra vez.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="t-case t-case-wide">
+          <div class="t-case-copy">
+            <h3 class="ts-title t-h3"><i class="devicon-python-plain" aria-hidden="true"></i><span><span class="t-nowrap">etl-reportes</span> + <span class="t-nowrap">reportes-api</span></span></h3>
+            <p>Combina un ETL en Python con una API en FastAPI que permite ejecutarlo y consultar sus resultados. Cada lote se identifica por su fuente, así que reprocesar el mismo archivo no duplica filas.</p>
+            <p class="t-tech">Python, pandas, SQLite, FastAPI, OpenAPI, pytest</p>
+            <p class="t-linksrow"><a class="t-link" href="https://github.com/riveraec/etl-reportes" target="_blank" rel="noopener">etl-reportes<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a> <a class="t-link" href="https://github.com/riveraec/reportes-api" target="_blank" rel="noopener">reportes-api<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
+          </div>
+          <ol class="t-pipe" aria-label="Recorrido de los datos">
+            <li><strong>CSV</strong><span>Lee los movimientos</span></li>
+            <li><strong>pandas</strong><span>Limpia y valida</span></li>
+            <li><strong>SQLite</strong><span>Carga por lote</span></li>
+            <li><strong>Resumen</strong><span>Por fecha y categoría</span></li>
+            <li><strong>FastAPI</strong><span>POST /runs y GET /resumen</span></li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="repos" class="t-wrap t-sec">
+        <div class="t-head t-head-row">
+          <h2 class="ts-title t-h2">Más repositorios</h2>
+          <a class="t-link" href="proyectos.html">Ver los 9 en detalle</a>
+        </div>
+        <ul class="t-index">
+          <li><a href="proyectos.html#indicadores-api"><strong>indicadores-api</strong><span>Administra y resume indicadores de desempeño</span><em>.NET</em></a></li>
+          <li><a href="proyectos.html#auth-api"><strong>auth-api</strong><span>Gestiona el inicio de sesión y el perfil con JWT</span><em>Java</em></a></li>
+          <li><a href="proyectos.html#productos-api"><strong>productos-api</strong><span>Administra un catálogo de productos</span><em>Java</em></a></li>
+          <li><a href="proyectos.html#cliente-servicios-remotos"><strong>cliente-servicios-remotos</strong><span>Ofrece un cliente HTTP reutilizable con OpenFeign</span><em>Java</em></a></li>
+          <li><a href="proyectos.html#catalogo-mongo-api"><strong>catalogo-mongo-api</strong><span>Guarda el catálogo de productos en MongoDB</span><em>Java</em></a></li>
+        </ul>
+      </section>
+
+      <section id="trayectoria" class="t-band">
+        <div class="t-wrap t-sec">
+          <div class="t-head">
+            <h2 class="ts-title t-h2">Trayectoria</h2>
+            <p class="t-lead">Desde 2021 trabajo en un grupo financiero del sector retail. El detalle completo está en el <a class="t-link" href="assets/cv/Efrain_Rivera_CV.pdf" download="Efrain_Rivera_CV.pdf">CV</a>.</p>
+          </div>
+          <ol class="t-jobs">
+            <li>
+              <p class="t-date">Jun 2025 — presente</p>
+              <div>
+                <h3>Arquitecto de soluciones</h3>
+                <p class="t-tech">AWS, Terraform, Java 21, Spring Boot, Okta</p>
+                <ul class="t-points"><li>Diseño y valido arquitecturas en la nube y en infraestructura local.</li><li>Diseñé la arquitectura de una solución RPA en AWS y participé en la migración de sistemas críticos entre centros de datos.</li><li>Entregué estándares para microservicios y microfrontends, y reviso soluciones de autenticación con SSO.</li></ul>
+              </div>
+            </li>
+            <li>
+              <p class="t-date">Jun 2024 — May 2025</p>
+              <div>
+                <h3>Jefe de desarrollo</h3>
+                <p class="t-tech">C#, .NET Core, Java, Spring Boot, Kafka, IIS</p>
+                <ul class="t-points"><li>Coordiné a 5 desarrolladores en APIs REST y microservicios.</li><li>Capacité al equipo en Tableau, Git y SQL.</li><li>Desarrollé una API de vinculación para web y móvil.</li></ul>
+              </div>
+            </li>
+            <li>
+              <p class="t-date">Ago 2021 — May 2024</p>
+              <div>
+                <h3>Desarrollador backend</h3>
+                <p class="t-tech">ASP.NET Web API, Java, SQL Server, SonarQube, GitLab</p>
+                <ul class="t-points"><li>Desarrollé APIs REST en C# e integraciones en Java con Spring Boot.</li><li>Mantuve al menos 80 % de cobertura en SonarQube, sin bugs.</li><li>Usé Kafka para mensajería y SQL Server, SSIS y Tableau para reportes.</li></ul>
+              </div>
+            </li>
+            <li>
+              <p class="t-date">Ene 2019 — Mar 2021</p>
+              <div>
+                <h3>Desarrollador .NET</h3>
+                <p class="t-tech">C#, ASP.NET, MVC, SQL Server, WCF</p>
+                <ul class="t-points"><li>Desarrollé sistemas .NET para MADISA, Embotelladora Las Margaritas y Olefin.</li><li>Migré a la web un sistema de recursos humanos.</li></ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="ia" class="t-wrap t-sec">
+        <div class="t-head">
+          <h2 class="ts-title t-h2">IA en arquitectura y desarrollo</h2>
+          <p class="t-lead">Uso agentes de IA para avanzar más rápido en cada etapa de una solución.</p>
+        </div>
+        <ul class="t-tools"><li><img src="assets/ia/cursor.svg" width="18" height="18" alt="" />Cursor</li><li><img src="assets/ia/githubcopilot.svg" width="18" height="18" alt="" />Copilot</li><li><img src="assets/ia/claude.svg" width="18" height="18" alt="" />Claude</li><li><img src="assets/ia/openai.svg" width="18" height="18" alt="" />ChatGPT</li><li><img src="assets/ia/kiro.svg" width="18" height="18" alt="" />Kiro</li></ul>
+        <ol class="t-flow" aria-label="Flujo de trabajo con IA">
+          <li><span class="t-flow-n"><i class="bi bi-search" aria-hidden="true"></i></span><h3>Entender</h3><p>Defino el problema, los datos y el resultado esperado.</p></li>
+          <li><span class="t-flow-n"><i class="bi bi-list-check" aria-hidden="true"></i></span><h3>Diseñar</h3><p>Armo con la IA el plan de la solución, con alcance, pasos y riesgos.</p></li>
+          <li><span class="t-flow-n"><i class="bi bi-robot" aria-hidden="true"></i></span><h3>Implementar</h3><p>El agente explora el servicio y aplica los cambios del plan.</p></li>
+          <li><span class="t-flow-n"><i class="bi bi-patch-check" aria-hidden="true"></i></span><h3>Probar</h3><p>Genero y completo pruebas unitarias y de integración.</p></li>
+          <li><span class="t-flow-n"><i class="bi bi-person-check" aria-hidden="true"></i></span><h3>Revisar</h3><p>Valido cada cambio y los criterios de aceptación antes de pasarlo a producción.</p></li>
+        </ol>
+        <div class="t-ai-grid">
+          <div class="t-spec" data-spec>
+            <div class="t-spec-bar">
+              <div class="t-tabs" role="tablist" aria-label="Ejemplos de configuración de IA">
+                <button type="button" role="tab" id="tab-rule" aria-controls="spec-rule" aria-selected="true">Rule</button>
+                <button type="button" role="tab" id="tab-skill" aria-controls="spec-skill" aria-selected="false" tabindex="-1">Skill</button>
+              </div>
+              <span class="t-spec-tag">Ejemplo</span>
+            </div>
+            <div class="t-spec-pane" role="tabpanel" id="spec-rule" aria-labelledby="tab-rule" tabindex="0">
+              <p>Las <strong>rules</strong> son las convenciones que el agente respeta siempre en el proyecto.</p>
+              <code class="t-spec-file">.cursor/rules/api.mdc</code>
+              <pre><code><span class="c">---</span>
+<span class="k">description</span>: Convenciones de la API
+<span class="k">globs</span>: src/**/*.java
+<span class="c">---</span>
+- Respeta las capas Controller, Service y Repository.
+- Valida la entrada con DTO y Bean Validation.
+- Devuelve errores en formato ProblemDetail.
+- No registres tokens ni datos personales en logs.
+- Todo cambio de lógica lleva su prueba unitaria.</code></pre>
+            </div>
+            <div class="t-spec-pane" role="tabpanel" id="spec-skill" aria-labelledby="tab-skill" tabindex="0" hidden>
+              <p>Las <strong>skills</strong> son procedimientos reutilizables que el agente sigue para una tarea concreta.</p>
+              <code class="t-spec-file">.cursor/skills/crear-endpoint/SKILL.md</code>
+              <pre><code><span class="c">---</span>
+<span class="k">name</span>: crear-endpoint
+<span class="k">description</span>: Agrega un endpoint REST con pruebas.
+<span class="c">---</span>
+1. Revisa un endpoint existente del mismo módulo.
+2. Define el contrato y los códigos de respuesta.
+3. Crea el DTO, el servicio y el controlador.
+4. Agrega pruebas del caso exitoso y de los errores.
+5. Ejecuta el build y reporta el resultado.</code></pre>
+            </div>
+          </div>
+          <div class="t-qa">
+            <h3>Controles de calidad</h3>
+            <ul>
+              <li><i class="bi bi-shield-check" aria-hidden="true"></i><div><strong>Estándares del proyecto</strong><p>Las rules fijan convenciones y SonarQube revisa cobertura y errores.</p></div></li>
+              <li><i class="bi bi-lock" aria-hidden="true"></i><div><strong>Datos protegidos</strong><p>No comparto credenciales ni información sensible con la IA.</p></div></li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i><div><strong>Criterio técnico</strong><p>Comparo alternativas y decido qué propuesta se adopta.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack" class="t-wrap t-sec">
+        <div class="t-head t-head-row">
+          <div>
+            <h2 class="ts-title t-h2">Habilidades</h2>
+            <p class="t-lead">Las habilidades resaltadas en azul son mis principales fortalezas.</p>
+          </div>
+          <a class="t-link" href="assets/cv/Efrain_Rivera_CV.pdf" download="Efrain_Rivera_CV.pdf">Descargar CV</a>
+        </div>
+        <dl class="t-stack">
+          <div><dt><i class="bi bi-diagram-3" aria-hidden="true"></i>Arquitectura</dt><dd class="t-subs"><div class="t-sub-stack"><p>Estilos</p><ul class="t-chips"><li class="t-core"><i class="bi bi-boxes" aria-hidden="true"></i>Microservicios</li><li class="t-core"><i class="bi bi-hexagon" aria-hidden="true"></i>Arquitectura hexagonal</li><li><i class="bi bi-layers" aria-hidden="true"></i>Arquitectura limpia</li></ul></div><div class="t-sub-stack"><p>Diseño</p><ul class="t-chips"><li class="t-core"><i class="bi bi-signpost-split" aria-hidden="true"></i>Diseño de APIs</li><li><i class="bi bi-puzzle" aria-hidden="true"></i>DDD</li><li><i class="bi bi-grid" aria-hidden="true"></i>Patrones de diseño</li><li><i class="bi bi-check2-all" aria-hidden="true"></i>SOLID</li></ul></div></dd></div>
+          <div><dt><i class="bi bi-code-slash" aria-hidden="true"></i>Lenguajes y backend</dt><dd class="t-subs"><div class="t-sub-stack"><p>Lenguajes</p><ul class="t-chips"><li class="t-core"><i class="devicon-java-plain" aria-hidden="true"></i>Java 21</li><li class="t-core"><i class="devicon-csharp-plain" aria-hidden="true"></i>C#</li><li class="t-core"><i class="devicon-azuresqldatabase-plain" aria-hidden="true"></i>SQL</li><li><i class="devicon-python-plain" aria-hidden="true"></i>Python</li><li><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</li></ul></div><div class="t-sub-stack"><p>Backend</p><ul class="t-chips"><li class="t-core"><i class="devicon-spring-plain" aria-hidden="true"></i>Spring Boot</li><li class="t-core"><i class="devicon-dotnetcore-plain" aria-hidden="true"></i>.NET / ASP.NET</li><li><i class="devicon-nodejs-plain" aria-hidden="true"></i>Node.js</li><li><i class="devicon-express-original" aria-hidden="true"></i>Express</li><li><i class="devicon-fastapi-plain" aria-hidden="true"></i>FastAPI</li><li><i class="bi bi-check2-square" aria-hidden="true"></i>Zod</li></ul></div></dd></div>
+          <div><dt><i class="devicon-html5-plain" aria-hidden="true"></i>Frontend</dt><dd class="t-subs"><div class="t-sub-stack"><p>Base web</p><ul class="t-chips"><li><i class="devicon-html5-plain" aria-hidden="true"></i>HTML5</li><li><i class="devicon-css3-plain" aria-hidden="true"></i>CSS3</li><li><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>CSS Grid</li></ul></div><div class="t-sub-stack"><p>Frameworks</p><ul class="t-chips"><li><i class="devicon-angular-plain" aria-hidden="true"></i>Angular</li><li><i class="devicon-react-original" aria-hidden="true"></i>React</li><li><i class="devicon-bootstrap-plain" aria-hidden="true"></i>Bootstrap</li><li><i class="devicon-materializecss-plain" aria-hidden="true"></i>Materialize</li><li><i class="devicon-jquery-plain" aria-hidden="true"></i>jQuery</li><li><i class="bi bi-layout-wtf" aria-hidden="true"></i>ASP.NET MVC</li><li><i class="bi bi-grid-1x2" aria-hidden="true"></i>Estándares de microfrontends</li></ul></div></dd></div>
+          <div><dt><i class="devicon-apachekafka-plain" aria-hidden="true"></i>Integración y seguridad</dt><dd class="t-subs"><div class="t-sub-stack"><p>Integración</p><ul class="t-chips"><li class="t-core"><i class="bi bi-hdd-network" aria-hidden="true"></i>REST</li><li class="t-core"><i class="devicon-swagger-plain" aria-hidden="true"></i>OpenAPI</li><li><i class="devicon-apachekafka-plain" aria-hidden="true"></i>Kafka</li><li><i class="bi bi-filetype-xml" aria-hidden="true"></i>SOAP / WCF</li><li><i class="bi bi-plug" aria-hidden="true"></i>OpenFeign</li><li><i class="bi bi-shield-plus" aria-hidden="true"></i>Resilience4j</li></ul></div><div class="t-sub-stack"><p>Seguridad</p><ul class="t-chips"><li><img class="fo-brand-mono" src="assets/brand/stack/jwt.svg" width="14" height="14" alt="" />JWT</li><li><i class="devicon-okta-plain" aria-hidden="true"></i>Okta / SSO</li><li><i class="devicon-spring-plain" aria-hidden="true"></i>Spring Security</li></ul></div></dd></div>
+          <div><dt><i class="bi bi-database" aria-hidden="true"></i>Datos</dt><dd class="t-subs"><div class="t-sub-stack"><p>SQL</p><ul class="t-chips"><li class="t-core"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i>SQL Server</li><li><i class="devicon-oracle-plain" aria-hidden="true"></i>Oracle</li><li><i class="devicon-sqlite-plain" aria-hidden="true"></i>SQLite</li><li><i class="devicon-dotnetcore-plain" aria-hidden="true"></i>EF Core</li><li><i class="devicon-hibernate-plain" aria-hidden="true"></i>JPA / Hibernate</li></ul></div><div class="t-sub-stack"><p>NoSQL</p><ul class="t-chips"><li><i class="devicon-mongodb-plain" aria-hidden="true"></i>MongoDB</li><li><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i>DocumentDB</li><li><i class="devicon-spring-plain" aria-hidden="true"></i>Spring Data MongoDB</li></ul></div><div class="t-sub-stack"><p>ETL y reportes</p><ul class="t-chips"><li><i class="bi bi-arrow-left-right" aria-hidden="true"></i>ETL / SSIS</li><li><i class="devicon-pandas-plain" aria-hidden="true"></i>pandas</li><li><i class="bi bi-bar-chart-fill" aria-hidden="true"></i>Tableau</li></ul></div></dd></div>
+          <div><dt><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i>Nube y entrega</dt><dd class="t-subs"><div class="t-sub-stack"><p>AWS</p><ul class="t-chips"><li class="t-core"><i class="bi bi-box-seam" aria-hidden="true"></i>ECS Fargate</li><li><i class="bi bi-hdd" aria-hidden="true"></i>EC2</li><li><i class="bi bi-disc" aria-hidden="true"></i>AMI</li><li><i class="bi bi-boxes" aria-hidden="true"></i>ECR</li><li><i class="bi bi-lightning" aria-hidden="true"></i>Lambda</li><li><i class="bi bi-bucket" aria-hidden="true"></i>S3</li><li><i class="bi bi-database" aria-hidden="true"></i>RDS</li><li><i class="bi bi-braces" aria-hidden="true"></i>DocumentDB</li><li><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Glue</li><li><i class="bi bi-person-lock" aria-hidden="true"></i>IAM</li><li><i class="bi bi-stack" aria-hidden="true"></i>CloudFormation</li></ul></div><div class="t-sub-stack"><p>Infraestructura</p><ul class="t-chips"><li class="t-core"><i class="devicon-terraform-plain" aria-hidden="true"></i>Terraform</li><li><i class="devicon-docker-plain" aria-hidden="true"></i>Docker</li><li><i class="devicon-githubactions-plain" aria-hidden="true"></i>GitHub Actions</li><li><i class="devicon-gitlab-plain" aria-hidden="true"></i>Git / GitLab</li><li><i class="bi bi-calculator" aria-hidden="true"></i>Estimación de costos</li></ul></div></dd></div>
+          <div><dt><i class="devicon-sonarqube-plain" aria-hidden="true"></i>Calidad y método</dt><dd class="t-subs"><div class="t-sub-stack"><p>Calidad</p><ul class="t-chips"><li class="t-core"><i class="devicon-sonarqube-plain" aria-hidden="true"></i>SonarQube</li><li><i class="devicon-junit-plain" aria-hidden="true"></i>JUnit</li><li><i class="bi bi-check2-square" aria-hidden="true"></i>xUnit</li><li><i class="devicon-pytest-plain" aria-hidden="true"></i>pytest</li><li><i class="bi bi-braces" aria-hidden="true"></i>WireMock</li><li><i class="bi bi-box" aria-hidden="true"></i>Testcontainers</li></ul></div><div class="t-sub-stack"><p>Método</p><ul class="t-chips"><li class="t-core"><i class="bi bi-people" aria-hidden="true"></i>Liderazgo técnico</li><li><i class="bi bi-eye" aria-hidden="true"></i>Revisión de código</li><li><i class="bi bi-kanban" aria-hidden="true"></i>Scrum / Kanban</li></ul></div></dd></div>
+        </dl>
+      </section>
+
+      <section id="formacion" class="t-wrap t-sec">
+        <div class="t-head"><h2 class="ts-title t-h2">Formación</h2></div>
+        <div class="t-degree">
+          <div>
+            <h3>Licenciatura en Ciencias Computacionales</h3>
+            <p>Universidad Autónoma del Estado de Hidalgo · Titulado</p>
+          </div>
+          <span class="t-date">2015 — 2019</span>
+        </div>
+        <div class="t-edu-grid">
+          <div>
+            <h3 class="t-sub"><i class="bi bi-cloud" aria-hidden="true"></i>Nube</h3>
+            <ul class="t-edu"><li><div><strong>Cloud Computing</strong><span>Escuela de Organización Industrial (EOI)</span></div><a class="t-link" href="assets/certificados/google-cloud-computing.pdf" data-pdf-preview data-pdf-title="Cloud Computing" aria-label="Ver certificado Cloud Computing">Ver certificado</a></li><li><div><strong>AWS Cloud Practitioner (CLF-C02)</strong><span>Curso de preparación en Udemy</span></div><em>En curso</em></li><li><div><strong>AWS Solutions Architect Associate (SAA-C03)</strong><span>Curso de preparación en Udemy</span></div><em>En curso</em></li></ul>
+          </div>
+          <div>
+            <h3 class="t-sub"><i class="bi bi-award" aria-hidden="true"></i>IA y desarrollo</h3>
+            <ul class="t-edu"><li><div><strong>Cursor con Python · desarrollo con IA</strong><span>Santander Open Academy</span></div><a class="t-link" href="assets/certificados/santander-cursor-python.pdf" data-pdf-preview data-pdf-title="Cursor con Python · desarrollo con IA" aria-label="Ver certificado Cursor con Python · desarrollo con IA">Ver certificado</a></li><li><div><strong>Prompting responsable</strong><span>Santander Open Academy</span></div><a class="t-link" href="assets/certificados/santander-prompting-responsable.pdf" data-pdf-preview data-pdf-title="Prompting responsable" aria-label="Ver certificado Prompting responsable">Ver certificado</a></li><li><div><strong>Desarrollo de aplicaciones móviles</strong><span>Universidad Complutense de Madrid (UCM)</span></div><a class="t-link" href="assets/certificados/google-apps-moviles.pdf" data-pdf-preview data-pdf-title="Desarrollo de aplicaciones móviles" aria-label="Ver certificado Desarrollo de aplicaciones móviles">Ver certificado</a></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="t-dark">
+        <div class="t-wrap t-contact-in">
+          <div class="t-contact-copy">
+            <h2 class="ts-title t-h2">Contacto</h2>
+            <p>Busco un puesto como arquitecto de soluciones o arquitecto de software en el que pueda diseñar e implementar. Puedo trabajar en modalidad híbrida en Ciudad de México o de forma remota.</p>
+            <p class="t-avail"><span class="fo-contact-dot" aria-hidden="true"></span>Respondo en 1 o 2 días</p>
+            <p class="t-pref">Escríbeme por el canal que te resulte más cómodo.</p>
+          </div>
+          <div>
+            <ul class="t-contact">
+              <li><span>Correo</span><a href="mailto:river28.er@gmail.com">river28.er@gmail.com</a><button type="button" class="fo-contact-copy" data-copy="river28.er@gmail.com" aria-label="Copiar correo"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button></li>
+              <li><span>Teléfono</span><a href="tel:+525582548242">(55)&nbsp;8254&#8209;8242</a><button type="button" class="fo-contact-copy" data-copy="+525582548242" aria-label="Copiar teléfono"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button></li>
+              <li><span>Telegram</span><a href="https://t.me/riveraec" target="_blank" rel="noopener">@riveraec</a><button type="button" class="fo-contact-copy" data-copy="@riveraec" aria-label="Copiar usuario de Telegram"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button></li>
+            </ul>
+            <p class="t-social">
+              <a class="t-ghost" href="https://www.linkedin.com/in/riveraec/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
+              <a class="t-ghost" href="https://github.com/riveraec" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
+              <a class="t-ghost" href="https://wa.me/525582548242" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp</a>
             </p>
-            <div class="fo-hero-actions d-flex gap-2 mb-3 flex-wrap align-items-center">
-              <a class="btn btn-fo" href="#proyectos">Proyectos</a>
-              <a class="btn btn-fo2" href="#contacto">Contacto</a>
-            </div>
-            <div class="fo-hero-actions d-flex gap-2 mb-3">
-              <a
-                class="fo-icon-btn"
-                href="https://www.linkedin.com/in/riveraec/"
-                target="_blank"
-                rel="noopener"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <i class="bi bi-linkedin" aria-hidden="true"></i>
-              </a>
-              <a
-                class="fo-icon-btn"
-                href="https://github.com/riveraec"
-                target="_blank"
-                rel="noopener"
-                aria-label="GitHub"
-                title="GitHub"
-              >
-                <i class="bi bi-github" aria-hidden="true"></i>
-              </a>
-              <a
-                class="fo-icon-btn"
-                href="https://t.me/riveraec"
-                target="_blank"
-                rel="noopener"
-                aria-label="Telegram"
-                title="Telegram"
-              >
-                <i class="bi bi-telegram" aria-hidden="true"></i>
-              </a>
-            </div>
-            <p class="fo-mono small text-secondary mb-0 fo-hero-seek">
-              Busco rol de desarrollador backend · APIs, SQL y procesos de datos
-            </p>
           </div>
-          <div class="fo-hero-photo">
-            <figure class="fo-portrait">
-              <div class="fo-portrait-media">
-                <img src="assets/brand/avatar.jpg" width="320" height="400" alt="Efrain Rivera Cadena" />
-              </div>
-            </figure>
-          </div>
-        </div>
-      </header>
-
-      <div class="container fo-hero-bridge" role="group" aria-label="Stack principal">
-        <div class="fo-hero-bridge-inner">
-          <span class="fo-chip"><i class="devicon-java-plain colored" aria-hidden="true"></i> Java 21</span>
-          <span class="fo-chip"><i class="devicon-spring-plain colored" aria-hidden="true"></i> Spring Boot</span>
-          <span class="fo-chip"><i class="devicon-csharp-plain colored" aria-hidden="true"></i> C# / .NET</span>
-          <span class="fo-chip"
-            ><i class="devicon-microsoftsqlserver-plain colored" aria-hidden="true"></i> SQL Server</span
-          >
-          <span class="fo-chip"
-            ><i class="devicon-amazonwebservices-plain-wordmark colored" aria-hidden="true"></i> AWS</span
-          >
-          <span class="fo-chip"><i class="devicon-docker-plain colored" aria-hidden="true"></i> Docker</span>
-          <span class="fo-chip"><i class="devicon-apachekafka-original colored" aria-hidden="true"></i> Kafka</span>
-          <span class="fo-chip"><i class="devicon-python-plain colored" aria-hidden="true"></i> Python</span>
-          <span class="fo-chip"><i class="devicon-gitlab-plain colored" aria-hidden="true"></i> GitLab</span>
-        </div>
-      </div>
-
-      <section id="trayectoria" class="container fo-narrow pt-5 pb-3">
-        <h2 class="fw-bold mb-2">Trayectoria</h2>
-        <p class="text-secondary small mb-4">Detalle reciente en grupo financiero retail · experiencia desde 2019.</p>
-
-        <div class="fo-tl pb-4">
-          <div class="d-flex justify-content-between flex-wrap gap-2">
-            <h6 class="fw-bold mb-0">Desarrollador Backend Senior</h6>
-            <span class="fo-mono small text-secondary">Jun 2025 — presente</span>
-          </div>
-          <span class="small fo-accent">Java 21 · Spring Boot · AWS · Terraform · OpenFeign</span>
-          <ul class="small text-secondary mt-2 mb-0">
-            <li>
-              Arquitectura CAS (implementación backend): validación de ≥3 iniciativas; Manual de estándares CAS;
-              arquetipos Java/Spring (Gradle, OpenFeign) REST/SOAP.
-            </li>
-            <li>
-              Cloud AWS: ECS Fargate, Lambda, RDS, DocumentDB, Secrets Manager y EC2; infra con Terraform.
-            </li>
-          </ul>
-        </div>
-
-        <div class="fo-tl pb-4">
-          <div class="d-flex justify-content-between flex-wrap gap-2">
-            <h6 class="fw-bold mb-0">Jefe de desarrollo</h6>
-            <span class="fo-mono small text-secondary">Jun 2024 — May 2025</span>
-          </div>
-          <span class="small fo-accent">C# · .NET Core · Java / Spring Boot · Kafka · IIS</span>
-          <ul class="small text-secondary mt-2 mb-0">
-            <li>Equipo de 5 en APIs REST y microservicios (.NET y Java); formación en Tableau, Git y SQL.</li>
-            <li>
-              Continuidad (APIs de indicadores, Tableau, ETL, reportes); API de vinculación web/móvil; Kafka
-              (eventos y cifras de control).
-            </li>
-          </ul>
-        </div>
-
-        <div class="fo-tl pb-4">
-          <div class="d-flex justify-content-between flex-wrap gap-2">
-            <h6 class="fw-bold mb-0">Desarrollador Backend</h6>
-            <span class="fo-mono small text-secondary">Ago 2021 — May 2024</span>
-          </div>
-          <span class="small fo-accent">ASP.NET Web API · Java · SQL Server · SonarQube · GitLab</span>
-          <ul class="small text-secondary mt-2 mb-0">
-            <li>APIs REST en C# / ASP.NET Web API e integración en Java / Spring Boot.</li>
-            <li>
-              SonarQube (≥80% cobertura, 0 bugs/issues); APIs/Kafka en GitLab; SQL Server, SSIS y Tableau.
-            </li>
-          </ul>
-        </div>
-
-        <div class="fo-tl">
-          <div class="d-flex justify-content-between flex-wrap gap-2">
-            <h6 class="fw-bold mb-0">Desarrollador .NET</h6>
-            <span class="fo-mono small text-secondary">Ene 2019 — Mar 2021</span>
-          </div>
-          <span class="small fo-accent">C# · ASP.NET · SQL Server · WCF</span>
-          <p class="small text-secondary mt-2 mb-0">
-            Roles previos (MADISA, Embotelladora Las Margaritas, Olefin): APIs y sistemas .NET. Detalle en el
-            <a href="assets/cv/Efrain_Rivera_CV.pdf" download="Efrain_Rivera_CV.pdf">CV</a>.
-          </p>
-        </div>
-      </section>
-
-      <section id="proyectos" class="container pt-3 pb-4">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-          <div class="fo-narrow">
-            <h2 class="fw-bold mb-1">Proyectos</h2>
-            <p class="text-secondary small mb-0">Repos públicos en GitHub.</p>
-          </div>
-          <a class="btn btn-fo2 btn-sm flex-shrink-0" href="proyectos.html">Ver todos</a>
-        </div>
-
-        <div class="row g-3">
-          <div class="col-md-4">
-            <a class="fo-card" href="proyectos.html#etl-reportes">
-              <div class="fo-thumb fo-thumb-python">
-                <i class="devicon-python-plain" aria-hidden="true"></i>
-              </div>
-              <div class="p-3">
-                <div class="d-flex justify-content-between">
-                  <h6 class="fw-bold mb-1">etl-reportes + reportes-api</h6>
-                  <i class="bi bi-arrow-right text-secondary" aria-hidden="true"></i>
-                </div>
-                <div class="fo-badge-row">
-                  <span class="fo-badge" title="pytest">tests</span>
-                  <span class="fo-badge" title="OpenAPI / FastAPI docs">OpenAPI</span>
-                </div>
-                <p class="small text-secondary mb-2">
-                  ETL en Python y API FastAPI para disparar corridas y consultar el resumen (idempotencia incluida).
-                </p>
-                <span class="fo-mono small fo-accent">Python · FastAPI · SQL · idempotencia</span>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-4">
-            <a class="fo-card" href="proyectos.html#eventos-api">
-              <div class="fo-thumb fo-thumb-node">
-                <i class="devicon-nodejs-plain" aria-hidden="true"></i>
-              </div>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-start gap-2">
-                  <h6 class="fw-bold mb-1">eventos-api</h6>
-                  <i class="bi bi-arrow-right text-secondary" aria-hidden="true"></i>
-                </div>
-                <div class="fo-badge-row">
-                  <span class="fo-badge" title="GitHub Actions">CI</span>
-                  <span class="fo-badge" title="Docker">Docker</span>
-                  <span class="fo-badge" title="SuperTest">tests</span>
-                </div>
-                <p class="small text-secondary mb-2">
-                  Webhooks con Express: el mismo <code>id</code> no se procesa dos veces.
-                </p>
-                <span class="fo-mono small fo-accent">Node.js · Express · Docker · CI</span>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-4">
-            <a class="fo-card" href="proyectos.html#mensajes-api">
-              <div class="fo-thumb fo-thumb-dotnet">
-                <i class="devicon-dotnetcore-plain" aria-hidden="true"></i>
-              </div>
-              <div class="p-3">
-                <div class="d-flex justify-content-between align-items-start gap-2">
-                  <h6 class="fw-bold mb-1">mensajes-api</h6>
-                  <i class="bi bi-arrow-right text-secondary" aria-hidden="true"></i>
-                </div>
-                <div class="fo-badge-row">
-                  <span class="fo-badge" title="Channel + BackgroundService">event-driven</span>
-                  <span class="fo-badge" title="xUnit">tests</span>
-                  <span class="fo-badge" title="Swagger">OpenAPI</span>
-                </div>
-                <p class="small text-secondary mb-2">
-                  API .NET 8: el <code>POST</code> responde 202; un worker procesa la cola y actualiza el estado.
-                </p>
-                <span class="fo-mono small fo-accent">.NET 8 · Channel · worker · xUnit</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <p class="fo-mono small text-secondary text-center mt-4 mb-0">
-          <a href="proyectos.html#g-java">Serie Java</a> (auth → productos → cliente) ·
-          <a href="proyectos.html">Ver todos</a>
-        </p>
-      </section>
-
-      <section id="formacion" class="container fo-narrow py-4">
-        <h2 class="fw-bold mb-3">Formación</h2>
-
-        <div class="fo-tl pb-4">
-          <div class="d-flex justify-content-between flex-wrap gap-2">
-            <h6 class="fw-bold mb-0">Licenciatura en Ciencias Computacionales</h6>
-            <span class="fo-mono small text-secondary">2015 — 2019</span>
-          </div>
-          <span class="small text-secondary">Universidad Autónoma del Estado de Hidalgo · Titulado</span>
-        </div>
-
-        <h3 class="fo-stack-kicker mb-3">Certificaciones</h3>
-        <div class="fo-cert-list">
-          <div class="fo-cert">
-            <div class="fo-cert-body">
-              <strong>Cloud Computing</strong>
-              <span>Escuela de Organización Industrial (EOI)</span>
-            </div>
-            <a
-              class="fo-cert-btn"
-              href="assets/certificados/google-cloud-computing.pdf"
-              data-pdf-preview
-              data-pdf-title="Cloud Computing"
-              title="Ver certificado"
-              aria-label="Ver certificado Cloud Computing"
-            >
-              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
-
-        <h3 class="fo-stack-kicker mb-3 mt-4">Cursos</h3>
-        <div class="fo-cert-list">
-          <div class="fo-cert">
-            <div class="fo-cert-body">
-              <strong>Cursor con Python · desarrollo con IA</strong>
-              <span>Santander Open Academy</span>
-            </div>
-            <a
-              class="fo-cert-btn"
-              href="assets/certificados/santander-cursor-python.pdf"
-              data-pdf-preview
-              data-pdf-title="Cursor con Python"
-              title="Ver certificado"
-              aria-label="Ver certificado Cursor con Python"
-            >
-              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-            </a>
-          </div>
-          <div class="fo-cert">
-            <div class="fo-cert-body">
-              <strong>AWS Cloud Practitioner (CLF-C02) — prep · en curso</strong>
-              <span>Udemy · Amengual / Maarek</span>
-            </div>
-          </div>
-          <div class="fo-cert">
-            <div class="fo-cert-body">
-              <strong>AWS Solutions Architect Associate (SAA-C03) — prep · en curso</strong>
-              <span>Udemy · Amengual / Maarek</span>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-secondary small mt-4 mb-2">Otros</p>
-        <div class="fo-cert-list fo-cert-list-muted">
-          <div class="fo-cert">
-            <div class="fo-cert-body">
-              <strong>Desarrollo de aplicaciones móviles</strong>
-              <span>Universidad Complutense de Madrid (UCM)</span>
-            </div>
-            <a
-              class="fo-cert-btn"
-              href="assets/certificados/google-apps-moviles.pdf"
-              data-pdf-preview
-              data-pdf-title="Desarrollo de aplicaciones móviles"
-              title="Ver certificado"
-              aria-label="Ver certificado Desarrollo de aplicaciones móviles"
-            >
-              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-            </a>
-          </div>
-          <div class="fo-cert">
-            <div class="fo-cert-body">
-              <strong>Prompting responsable</strong>
-              <span>Santander Open Academy</span>
-            </div>
-            <a
-              class="fo-cert-btn"
-              href="assets/certificados/santander-prompting-responsable.pdf"
-              data-pdf-preview
-              data-pdf-title="Prompting responsable"
-              title="Ver certificado"
-              aria-label="Ver certificado Prompting responsable"
-            >
-              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="stack" class="container fo-wide pt-4 pb-2">
-        <h2 class="fw-bold mb-3">Stack</h2>
-        <div class="row g-3">
-          <div class="col-12"><div class="fo-stack-kicker">Código</div></div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="devicon-java-plain" aria-hidden="true"></i>
-              <div>
-                <strong>Lenguajes</strong>
-                <span>Java 21, C#, Python, JavaScript, SQL</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="devicon-spring-plain" aria-hidden="true"></i>
-              <div>
-                <strong>Frameworks</strong>
-                <span>Spring Boot, .NET / ASP.NET, FastAPI, Express</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="devicon-azuresqldatabase-plain" aria-hidden="true"></i>
-              <div>
-                <strong>Datos</strong>
-                <span>SQL Server, Oracle, SQLite, MongoDB, EF Core, SSIS, Tableau</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="devicon-apachekafka-original" aria-hidden="true"></i>
-              <div>
-                <strong>Integración</strong>
-                <span>REST, Kafka, JWT, OpenAPI, OpenFeign, Okta / SSO</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-12"><div class="fo-stack-kicker">Plataforma</div></div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i>
-              <div>
-                <strong>Cloud y entrega</strong>
-                <span>AWS (ECS, Lambda, RDS…), Docker, Terraform, Git / GitLab</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="devicon-sonarqube-plain colored" aria-hidden="true"></i>
-              <div>
-                <strong>Calidad y método</strong>
-                <span>SonarQube · xUnit, pytest, SuperTest, WireMock · Scrum / Kanban · Obsidian</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="ia" class="container fo-wide pt-2 pb-2">
-        <h2 class="fw-bold mb-2">IA en el desarrollo</h2>
-        <p class="text-secondary small mb-3">
-          En el ciclo de software (diseño → código → pruebas). Yo reviso y valido antes de producción.
-        </p>
-        <div class="fo-ai-tools mb-3">
-          <span class="fo-ai-tool"><img src="assets/ia/cursor.svg" alt="" /> Cursor</span>
-          <span class="fo-ai-tool"><img class="fo-ai-mono" src="assets/ia/githubcopilot.svg" alt="" /> Copilot</span>
-          <span class="fo-ai-tool"><img src="assets/ia/claude.svg" alt="" /> Claude</span>
-          <span class="fo-ai-tool"><img class="fo-ai-mono" src="assets/ia/openai.svg" alt="" /> ChatGPT</span>
-          <span class="fo-ai-tool"><img src="assets/ia/kiro.svg" alt="" /> Kiro</span>
-        </div>
-        <div class="row g-3">
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="bi bi-robot" aria-hidden="true"></i>
-              <div>
-                <strong>Modo agentico</strong>
-                <span>Cursor Agent: explorar servicios, editar y correr build/test en varios pasos, con supervisión.</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="bi bi-list-check" aria-hidden="true"></i>
-              <div>
-                <strong>Planes de implementación</strong>
-                <span>Alcance, pasos y riesgos antes de tocar APIs, datos o infra; ajusto el plan y ejecuto.</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="bi bi-puzzle" aria-hidden="true"></i>
-              <div>
-                <strong>Skills y rules de proyecto</strong>
-                <span>Convenciones de repo, estándares de API/pruebas y flujos de entrega repetibles.</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="fo-stack-item">
-              <i class="bi bi-code-slash" aria-hidden="true"></i>
-              <div>
-                <strong>En el trabajo</strong>
-                <span>Scaffolding de APIs, tests, refactor y documentación técnica; la calidad final es mía.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="fo-ia-bridge text-secondary">
-          ¿Hablamos?
-          <a href="#contacto">Escríbeme</a>
-          o descarga el CV desde la barra.
-        </p>
-      </section>
-
-      <section id="contacto" class="container fo-wide pt-3 pb-5">
-        <div class="fo-contact-panel">
-          <header class="fo-contact-head">
-            <div class="fo-contact-status">
-              <p class="fo-contact-meta">
-                <span class="fo-contact-dot" aria-hidden="true"></span>
-                Disponible para entrevistas · Respuesta en 1 o 2 días
-              </p>
-              <div class="fo-contact-social">
-                <a
-                  class="fo-icon-btn"
-                  href="https://www.linkedin.com/in/riveraec/"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                >
-                  <i class="bi bi-linkedin" aria-hidden="true"></i>
-                </a>
-                <a
-                  class="fo-icon-btn"
-                  href="https://github.com/riveraec"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="GitHub"
-                  title="GitHub"
-                >
-                  <i class="bi bi-github" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-            <h2 class="fo-contact-title">Contacto</h2>
-            <p class="fo-contact-lead">CDMX híbrido o remoto · Horario Ciudad de México.</p>
-            <p class="fo-contact-note">Preferencia: Correo o LinkedIn.</p>
-          </header>
-
-          <ul class="fo-contact-list">
-            <li class="fo-contact-row">
-              <span class="fo-contact-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-              <div class="fo-contact-body">
-                <span class="fo-contact-label">Correo</span>
-                <a class="fo-contact-text" href="mailto:river28.er@gmail.com">river28.er@gmail.com</a>
-              </div>
-              <div class="fo-contact-tools">
-                <button
-                  type="button"
-                  class="fo-contact-copy"
-                  data-copy="river28.er@gmail.com"
-                  aria-label="Copiar correo"
-                  title="Copiar"
-                >
-                  <i class="bi bi-clipboard" aria-hidden="true"></i>
-                  <span>Copiar</span>
-                </button>
-                <a class="fo-contact-go" href="mailto:river28.er@gmail.com" aria-label="Abrir correo" title="Abrir">
-                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                  <span>Abrir</span>
-                </a>
-              </div>
-            </li>
-            <li class="fo-contact-row">
-              <span class="fo-contact-icon" aria-hidden="true"><i class="bi bi-telephone"></i></span>
-              <div class="fo-contact-body">
-                <span class="fo-contact-label">Teléfono</span>
-                <a class="fo-contact-text" href="tel:+525582548242">(55)&nbsp;8254&#8209;8242</a>
-              </div>
-              <div class="fo-contact-tools">
-                <button
-                  type="button"
-                  class="fo-contact-copy"
-                  data-copy="+525582548242"
-                  aria-label="Copiar teléfono"
-                  title="Copiar"
-                >
-                  <i class="bi bi-clipboard" aria-hidden="true"></i>
-                  <span>Copiar</span>
-                </button>
-                <a
-                  class="fo-contact-go fo-contact-go-wa"
-                  href="https://wa.me/525582548242"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="WhatsApp"
-                  title="WhatsApp"
-                >
-                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-            </li>
-            <li class="fo-contact-row">
-              <span class="fo-contact-icon" aria-hidden="true"><i class="bi bi-telegram"></i></span>
-              <div class="fo-contact-body">
-                <span class="fo-contact-label">Telegram</span>
-                <a class="fo-contact-text" href="https://t.me/riveraec" target="_blank" rel="noopener">@riveraec</a>
-              </div>
-              <div class="fo-contact-tools">
-                <button
-                  type="button"
-                  class="fo-contact-copy"
-                  data-copy="@riveraec"
-                  aria-label="Copiar usuario de Telegram"
-                  title="Copiar"
-                >
-                  <i class="bi bi-clipboard" aria-hidden="true"></i>
-                  <span>Copiar</span>
-                </button>
-                <a
-                  class="fo-contact-go"
-                  href="https://t.me/riveraec"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Abrir Telegram"
-                  title="Abrir"
-                >
-                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                  <span>Abrir</span>
-                </a>
-              </div>
-            </li>
-          </ul>
         </div>
       </section>
     </main>
 
-    <footer class="fo-foot py-4 text-center small text-secondary">
-      <p class="mb-1">Efrain Rivera Cadena</p>
-      <p class="fo-mono mb-0">
-        <a href="proyectos.html">Proyectos técnicos</a>
-        ·
-        <a href="assets/cv/Efrain_Rivera_CV.pdf" download="Efrain_Rivera_CV.pdf">CV</a>
-        ·
-        <a href="#contacto">Contacto</a>
-      </p>
+    <footer class="fo-foot">
+      <div class="t-wrap t-foot-in">
+        <p>Efrain Rivera Cadena · Arquitecto de soluciones</p>
+        <p><a href="proyectos.html">Proyectos técnicos</a><a href="assets/cv/Efrain_Rivera_CV.pdf" download="Efrain_Rivera_CV.pdf">CV</a><a href="#contenido">Volver arriba</a></p>
+      </div>
     </footer>
 
     <div id="fo-pdf-modal" class="fo-pdf-modal" hidden aria-hidden="true">
@@ -690,7 +499,7 @@
           <p class="fo-pdf-fallback-text">
             En este dispositivo la vista previa no está disponible. Ábrelo para verlo.
           </p>
-          <a id="fo-pdf-fallback-open" class="btn btn-fo" href="#" target="_blank" rel="noopener">Abrir PDF</a>
+          <a id="fo-pdf-fallback-open" class="t-btn" href="#" target="_blank" rel="noopener">Abrir PDF</a>
         </div>
         <p class="fo-pdf-hint">Si no se muestra aquí, usa <strong>Abrir</strong>.</p>
       </div>
@@ -705,18 +514,18 @@
         aria-labelledby="fo-fab-title"
         hidden
       >
-        <header class="fo-fab-head">
+        <div class="fo-fab-head">
           <div>
             <p class="fo-fab-status">
               <span class="fo-contact-dot" aria-hidden="true"></span>
-              Disponible · Respuesta en 1 o 2 días
+              Respondo en 1 o 2 días
             </p>
             <h2 id="fo-fab-title" class="fo-fab-title">Hablemos</h2>
           </div>
           <button type="button" class="fo-fab-minimize" data-fo-fab-close aria-label="Minimizar contacto" title="Minimizar">
             <i class="bi bi-chevron-down" aria-hidden="true"></i>
           </button>
-        </header>
+        </div>
 
         <form class="fo-fab-form" data-fo-fab-form novalidate>
           <input type="hidden" name="access_key" value="2d159419-b5e0-4ef9-a1bb-7104713c7cfb" />
@@ -784,5 +593,6 @@
     </div>
 
     <script src="assets/js/site.js"></script>
+    <script src="assets/js/demo.js?v=10"></script>
   </body>
 </html>

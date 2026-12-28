@@ -1,10 +1,10 @@
 # Portafolio — Efrain Rivera Cadena
 
-Sitio estático (Folio + Bootstrap 5 por CDN). Sin build ni `package.json`.
+Portafolio de arquitecto de soluciones. Sitio estático con CSS propio. Sin build ni `package.json`.
 
 - **Live:** https://riveraec.github.io/portafolio/
 - **Repo:** https://github.com/riveraec/portafolio
-- **Editar:** `index.html`, `proyectos.html`, `assets/css/site.css`, `assets/js/site.js`
+- **Editar:** `index.html`, `proyectos.html`, `assets/css/site.css`, `assets/css/widgets.css`, `assets/js/site.js`, `assets/js/demo.js`
 - **Borradores:** `_archivo/` (no se publican en Pages)
 - **Backup one-page:** rama `backup/one-page`
 
@@ -13,10 +13,12 @@ Sitio estático (Folio + Bootstrap 5 por CDN). Sin build ni `package.json`.
 | Pieza | Versión / origen | Uso |
 |-------|------------------|-----|
 | HTML / CSS / JS | páginas + `assets/` | Tema, modal PDF, contacto, FAB |
-| Bootstrap | **5.3.3** (CDN) | Grid, utilidades |
+| `assets/css/site.css` | propio | Paleta negro, blanco y azul; tema oscuro y claro |
+| `assets/css/widgets.css` | propio | Modal PDF y FAB |
+| `assets/js/demo.js` | propio | Demo de portada, pestañas, menú móvil y animaciones |
 | Bootstrap Icons | **1.11.3** (CDN) | UI |
 | Devicon | **2.16.0** (CDN) | Iconos de stack |
-| Fuentes | DM Sans · IBM Plex Mono | UI / mono |
+| Fuente | Public Sans (`assets/fonts/`, licencia OFL) | UI |
 | Iconos extra | `assets/brand/stack/`, `assets/ia/` | Marcas no cubiertas por Devicon |
 | Formulario | [Web3Forms](https://web3forms.com/) | FAB → correo |
 | PWA ligera | `site.webmanifest` + `assets/brand/` | Identidad |
@@ -25,10 +27,12 @@ Sitio estático (Folio + Bootstrap 5 por CDN). Sin build ni `package.json`.
 
 | Archivo | Rol |
 |---------|-----|
-| `index.html` | Home: hero → trayectoria → proyectos → Formación → Stack → contacto |
+| `index.html` | Home: portada → capacidades → casos → proyectos → repositorios → trayectoria → IA → habilidades → formación → contacto |
 | `proyectos.html` | Catálogo técnico (noindex) + mismo FAB |
 
-CV: `assets/cv/Efrain_Rivera_CV.pdf` (download + toast).
+CV: `assets/cv/Efrain_Rivera_CV.pdf` (descarga + toast).
+
+Imagen para compartir: `assets/brand/og-image.jpg` (1200×630).
 
 ### Contacto flotante (FAB)
 
@@ -48,14 +52,14 @@ Formato: número + nombre → lead → desc → stack → GitHub (+ badge CI cua
 portafolio/
 ├── index.html · proyectos.html · site.webmanifest · README.md
 ├── .htmlvalidate.json · .github/workflows/deploy-pages.yml
-├── assets/   # css, js, brand/stack, ia, cv, certificados
+├── assets/   # css, js, fonts, brand/stack, ia, cv, certificados
 └── _archivo/ # borradores (no publicados)
 ```
 
 ## Certificaciones
 
 1. PDF en `assets/certificados/`
-2. Bloque `fo-cert` en `index.html` (`data-pdf-preview` + `data-pdf-title`)
+2. Elemento de `t-edu` en `index.html` (`data-pdf-preview` + `data-pdf-title`)
 3. Commit y push
 
 ## Local

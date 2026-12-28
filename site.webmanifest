@@ -1,11 +1,11 @@
 {
   "name": "Efrain Rivera Cadena — Portafolio",
   "short_name": "ER · Portafolio",
-  "description": "Desarrollador backend · Java · .NET · Python · Node",
+  "description": "Arquitecto de soluciones · Arquitectura · Integración · AWS · IA",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fbfdfe",
-  "theme_color": "#0c8fc4",
+  "background_color": "#0b0b0c",
+  "theme_color": "#2f6bff",
   "icons": [
     {
       "src": "assets/brand/icon-192.jpg",
