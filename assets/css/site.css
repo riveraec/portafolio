@@ -332,8 +332,8 @@ html[data-theme="dark"] :is(.t-run, .t-resp-alt) { --t-card: #1f1f23; background
 .t-chips i { font-size: .95rem; color: var(--t-ink); }
 .t-chips img { width: 14px; height: 14px; }
 html[data-theme="dark"] .t-chips img.fo-brand-mono { filter: invert(1); }
-.t .t-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
-.t-tools li { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border: 1px solid var(--t-line); border-radius: 999px; background: var(--t-card); font-size: .9rem; font-weight: 500; }
+.t .t-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+.t-tools li { display: flex; justify-content: center; align-items: center; gap: .5rem; padding: .6rem .75rem; border: 1px solid var(--t-line); border-radius: 12px; background: var(--t-card); font-size: .9rem; font-weight: 500; }
 .t-tools img { width: 18px; height: 18px; object-fit: contain; }
 html[data-theme="dark"] .t-tools img:is([src*="githubcopilot"], [src*="openai"]) { filter: invert(1); }
 .t .t-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.25rem; counter-reset: flow; }
@@ -485,6 +485,7 @@ html[data-theme="dark"] .fo-repo-chip img.fo-brand-mono { filter: invert(1); }
   .t-works, .t-arch { grid-template-columns: minmax(0, 1fr); }
   .t-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .t-stack > div { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .t .t-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .t .t-flow { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .t-flow li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; padding: .9rem 2.5rem .6rem 0; }
   .t-flow-n { grid-row: span 2; margin: 0; }
@@ -548,6 +549,8 @@ html[data-theme="dark"] .fo-repo-chip img.fo-brand-mono { filter: invert(1); }
   .fo-foot a { margin: 0 1.1rem 0 0; }
   .fo-repo { padding: 1.15rem; }
   .t-spec-pane, .t-qa, .t-know-card { padding: 1.1rem; }
+  .t .t-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-tools li:last-child { grid-column: 1 / -1; }
   .t-h3 { font-size: 1.25rem; gap: .6rem; }
   .t-h3 i { width: 2.25rem; height: 2.25rem; }
   .fo-fab-launcher { justify-content: center; width: 48px; height: 48px; padding: 0; font-size: 1.15rem; transition: background .15s, opacity .2s, transform .2s, visibility .2s; }
