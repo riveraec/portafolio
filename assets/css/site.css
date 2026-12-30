@@ -71,7 +71,7 @@ html[data-theme="dark"] {
   --t-shadow: rgba(0, 0, 0, .5);
 }
 /* Bloques en el color secundario. */
-.t-demo, .t-spec, .t-dia, .t-run, .t-resp-alt, .t-pipe li:nth-child(4), .t-degree, .fo-foot, .fo-repo-toc {
+.t-demo, .t-spec, .t-dia, .t-run, .t-resp-alt, .t-pipe li:nth-child(4), .t-degree, .fo-repo-toc {
   --t-paper: var(--t-sec);
   --t-card: var(--t-sec);
   --t-ink: #ffffff;
@@ -429,10 +429,12 @@ html[data-theme="dark"] .t-dark .t-ghost { background: transparent; border-color
 html[data-theme="dark"] .t-dark .t-ghost:hover:not(:first-child) { border-color: #fff; color: #fff !important; }
 .t-dark :focus-visible { outline-color: var(--t-mark); }
 html[data-theme="dark"] .t-dark :focus-visible { outline-color: #fff; }
-.fo-foot { background: var(--t-sec); color: var(--t-soft); font-size: .88rem; border-top: 1px solid var(--t-sec-line); }
+.fo-foot { background: var(--t-paper); color: var(--t-soft); font-size: .88rem; border-top: 1px solid var(--t-line); }
+html[data-theme="dark"] .fo-foot { background: var(--t-sec); border-top-color: var(--t-sec-line); }
 .t-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.5rem 5.5rem; }
 .fo-foot a { margin-left: 1.25rem; text-decoration: none; }
-.fo-foot a:hover { color: #fff; }
+.fo-foot a:hover { color: var(--t-ink); }
+html[data-theme="dark"] .fo-foot a:hover { color: #fff; }
 
 /* Widgets */
 .fo-contact-dot { display: inline-block; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #22c55e; }
