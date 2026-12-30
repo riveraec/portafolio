@@ -73,7 +73,7 @@ http://localhost:5500 · validar: `npx html-validate index.html proyectos.html`
 ## Publicar
 
 ```bash
-git add -A
+git add index.html proyectos.html site.webmanifest README.md assets _archivo _config.yml .gitignore .htmlvalidate.json .github
 git commit -m "mensaje"
 git push origin main
 ```
