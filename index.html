@@ -51,7 +51,7 @@
         <nav class="fo-nav-scroll t-links" id="t-links" aria-label="Secciones">
           <a href="#capacidades">Capacidades</a>
           <a href="#casos">Casos</a>
-          <a href="#proyectos">Proyectos</a>
+          <a href="proyectos.html">Proyectos</a>
           <a href="#trayectoria">Trayectoria</a>
           <a href="#ia">IA</a>
           <a href="#stack">Habilidades</a>
@@ -274,9 +274,12 @@
       </section>
 
       <section id="proyectos" class="t-wrap t-sec">
-        <div class="t-head">
-          <h2 class="ts-title t-h2">Proyectos personales</h2>
-          <p class="t-lead">Estos son algunos de los proyectos que he construido para practicar y mostrar cómo resuelvo problemas técnicos. Varios de ellos garantizan que, si una operación se repite, el resultado no se duplique.</p>
+        <div class="t-head t-head-row">
+          <div>
+            <h2 class="ts-title t-h2">Proyectos personales</h2>
+            <p class="t-lead">Estos son algunos de los proyectos que he construido para practicar y mostrar cómo resuelvo problemas técnicos. Varios de ellos garantizan que, si una operación se repite, el resultado no se duplique.</p>
+          </div>
+          <a class="t-link" href="proyectos.html">Ver los 9 en detalle</a>
         </div>
 
         <article class="t-case">
@@ -284,7 +287,7 @@
             <h3 class="ts-title t-h3"><i class="devicon-dotnetcore-plain" aria-hidden="true"></i>mensajes-api</h3>
             <p>Es la API de la demo de la portada. Separa la recepción del procesamiento para responder de inmediato y guarda cada mensaje en SQLite.</p>
             <p class="t-tech">.NET 8, EF Core, Channel, BackgroundService, SQLite, Swagger, xUnit</p>
-            <a class="t-link" href="https://github.com/riveraec/mensajes-api" target="_blank" rel="noopener" aria-label="Ver mensajes-api en GitHub">Ver en GitHub<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <p class="t-linksrow"><a class="t-link" href="proyectos.html#mensajes-api">Ver detalle</a> <a class="t-link" href="https://github.com/riveraec/mensajes-api" target="_blank" rel="noopener" aria-label="Ver mensajes-api en GitHub">Ver en GitHub<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
           </div>
           <ol class="t-run" aria-label="Recorrido de un mensaje en mensajes-api">
             <li><strong>POST</strong><span>Valida el cuerpo y guarda el mensaje como Pendiente.</span></li>
@@ -300,7 +303,7 @@
             <h3 class="ts-title t-h3"><i class="devicon-nodejs-plain" aria-hidden="true"></i>eventos-api</h3>
             <p>Es una API en Express que recibe webhooks. Valida cada JSON con Zod, lo guarda en SQLite y evita procesar dos veces el mismo evento.</p>
             <p class="t-tech">Node.js, Express, Zod, SQLite, Docker, GitHub Actions</p>
-            <a class="t-link" href="https://github.com/riveraec/eventos-api" target="_blank" rel="noopener" aria-label="Ver eventos-api en GitHub">Ver en GitHub<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <p class="t-linksrow"><a class="t-link" href="proyectos.html#eventos-api">Ver detalle</a> <a class="t-link" href="https://github.com/riveraec/eventos-api" target="_blank" rel="noopener" aria-label="Ver eventos-api en GitHub">Ver en GitHub<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
           </div>
           <div class="t-pair">
             <div class="t-resp">
@@ -321,7 +324,7 @@
             <h3 class="ts-title t-h3"><i class="devicon-python-plain" aria-hidden="true"></i><span><span class="t-nowrap">etl-reportes</span> + <span class="t-nowrap">reportes-api</span></span></h3>
             <p>Combina un ETL en Python con una API en FastAPI que permite ejecutarlo y consultar sus resultados. Cada lote se identifica por su fuente, así que reprocesar el mismo archivo no duplica filas.</p>
             <p class="t-tech">Python, pandas, SQLite, FastAPI, OpenAPI, pytest</p>
-            <p class="t-linksrow"><a class="t-link" href="https://github.com/riveraec/etl-reportes" target="_blank" rel="noopener">etl-reportes<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a> <a class="t-link" href="https://github.com/riveraec/reportes-api" target="_blank" rel="noopener">reportes-api<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
+            <p class="t-linksrow"><a class="t-link" href="proyectos.html#etl-reportes">Ver detalle de etl-reportes</a> <a class="t-link" href="proyectos.html#reportes-api">Ver detalle de reportes-api</a> <a class="t-link" href="https://github.com/riveraec/etl-reportes" target="_blank" rel="noopener">etl-reportes<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a> <a class="t-link" href="https://github.com/riveraec/reportes-api" target="_blank" rel="noopener">reportes-api<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
           </div>
           <ol class="t-pipe" aria-label="Recorrido de los datos">
             <li><strong>CSV</strong><span>Lee los movimientos</span></li>
