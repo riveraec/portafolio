@@ -41,7 +41,7 @@
         document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
       })();
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=15" />
+    <link rel="stylesheet" href="assets/css/site.css?v=16" />
   </head>
   <body class="t">
     <a class="fo-skip t-btn" href="#contenido">Saltar al contenido</a>
@@ -50,6 +50,7 @@
         <a class="t-brand" href="index.html">Efrain Rivera</a>
         <nav class="fo-nav-scroll t-links" id="t-links" aria-label="Secciones">
           <a href="#capacidades">Capacidades</a>
+          <a href="#casos">Casos</a>
           <a href="#proyectos">Proyectos</a>
           <a href="#trayectoria">Trayectoria</a>
           <a href="#ia">IA</a>
@@ -199,10 +200,48 @@
         <div class="t-head t-head-row">
           <div>
             <h2 class="ts-title t-h2">Casos de trabajo</h2>
-            <p class="t-lead">Estos son algunos de los problemas reales que he resuelto en el sector financiero.</p>
+            <p class="t-lead">Estos son algunos de los problemas reales que he resuelto en el sector financiero. El primero muestra una decisión de arquitectura y su diagrama sanitizado.</p>
           </div>
           <a class="t-link" href="#trayectoria">Ver trayectoria</a>
         </div>
+        <article class="t-rpa">
+          <div class="t-rpa-copy">
+            <h3 class="t-work-title"><i class="bi bi-cloud" aria-hidden="true"></i>Arquitectura de una solución RPA en AWS</h3>
+            <dl>
+              <div><dt>Problema</dt><dd>Había que diseñar en AWS la arquitectura de una solución RPA, con un ambiente de desarrollo y otro de producción.</dd></div>
+              <div><dt>Decisión</dt><dd>Separé desarrollo y producción. En cada ambiente definí cómputo en EC2, datos en RDS, balanceo y almacenamiento.</dd></div>
+              <div class="t-work-res"><dt>Resultado</dt><dd>La arquitectura quedó definida para DEV y PROD, con las mismas piezas en ambos ambientes: cómputo, datos, balanceo y almacenamiento.</dd></div>
+            </dl>
+            <p class="t-tech">AWS, EC2, RDS, balanceo, almacenamiento</p>
+          </div>
+          <figure class="t-dia" aria-label="Diagrama sanitizado de la arquitectura RPA en AWS">
+            <figcaption>
+              <span>DEV y PROD</span>
+              <span class="t-spec-tag">Sanitizado</span>
+            </figcaption>
+            <div class="t-dia-body t-rpa-dia">
+              <div class="t-rpa-envs">
+                <div class="t-c4-box">
+                  <span class="t-layer-n">Desarrollo</span>
+                  <div class="t-c4-row"><span class="t-node"><i class="bi bi-hdd-network" aria-hidden="true"></i>Balanceo</span></div>
+                  <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                  <div class="t-c4-row"><span class="t-node t-node-main"><i class="bi bi-hdd" aria-hidden="true"></i>EC2</span></div>
+                  <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                  <div class="t-c4-row"><span class="t-node"><i class="bi bi-database" aria-hidden="true"></i>RDS</span><span class="t-node"><i class="bi bi-bucket" aria-hidden="true"></i>Almacenamiento</span></div>
+                </div>
+                <div class="t-c4-box">
+                  <span class="t-layer-n">Producción</span>
+                  <div class="t-c4-row"><span class="t-node"><i class="bi bi-hdd-network" aria-hidden="true"></i>Balanceo</span></div>
+                  <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                  <div class="t-c4-row"><span class="t-node t-node-main"><i class="bi bi-hdd" aria-hidden="true"></i>EC2</span></div>
+                  <i class="bi bi-arrow-down t-dia-arrow" aria-hidden="true"></i>
+                  <div class="t-c4-row"><span class="t-node"><i class="bi bi-database" aria-hidden="true"></i>RDS</span><span class="t-node"><i class="bi bi-bucket" aria-hidden="true"></i>Almacenamiento</span></div>
+                </div>
+              </div>
+              <p class="t-rpa-note">Solo se muestran las piezas publicadas: ambientes, EC2, RDS, balanceo y almacenamiento.</p>
+            </div>
+          </figure>
+        </article>
         <div class="t-works">
           <article class="t-work">
             <h3 class="t-work-title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Modernización de servicios heredados</h3>
@@ -618,6 +657,6 @@
     </div>
 
     <script src="assets/js/site.js"></script>
-    <script src="assets/js/demo.js?v=11"></script>
+    <script src="assets/js/demo.js?v=12"></script>
   </body>
 </html>

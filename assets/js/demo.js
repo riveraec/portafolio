@@ -96,7 +96,7 @@
   }
 
   var groups = [
-    ".t-stats > div", ".t-logos", ".t-head", ".t-work", ".t-case", ".t-index", ".t-jobs > li",
+    ".t-stats > div", ".t-logos", ".t-head", ".t-rpa", ".t-work", ".t-case", ".t-index", ".t-jobs > li",
     ".t-cap", ".t-arch", ".t-stack > div", ".t-degree", ".t-edu-grid > div", ".t-tools", ".t-flow li", ".t-know-card", ".t-ai-grid > div",
     ".t-contact-in > div", ".r-main > header", ".fo-repo-toc", ".fo-repo"
   ];

@@ -241,6 +241,15 @@ html:not([data-theme="dark"]) .t-theme .icon-sun, html[data-theme="dark"] .t-the
 .t-msg-ret { border-bottom-style: dashed; }
 
 /* Casos de trabajo */
+.t-rpa { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 3vw, 2rem); align-items: center; margin-bottom: 1rem; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--t-line); border-radius: 18px; background: var(--t-card); box-shadow: var(--t-lift); }
+.t-rpa-copy dl { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.1rem; }
+.t-rpa-copy dt { font-size: .8rem; font-weight: 700; color: var(--t-ink); margin-bottom: .15rem; }
+.t-rpa-copy dd { font-size: .93rem; line-height: 1.5; color: var(--t-soft); }
+.t-rpa-copy .t-tech { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--t-line); font-size: .82rem; }
+.t-rpa-dia { min-height: 0; gap: .8rem; }
+.t-rpa-envs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.t-rpa .t-c4-box { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.t-rpa-note { margin: 0; font-size: .78rem; line-height: 1.45; color: var(--t-soft); text-align: center; }
 .t-works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .t-work { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.4rem; border: 1px solid var(--t-line); border-radius: 18px; background: var(--t-card); box-shadow: var(--t-lift); }
 .t-work-title { display: flex; align-items: center; gap: .75rem; font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
@@ -483,7 +492,7 @@ html[data-theme="dark"] .fo-repo-chip img.fo-brand-mono { filter: invert(1); }
   .t .t-logos { justify-content: flex-start; }
   .t-hero-in, .t-case, .t-case-rev, .t-contact-in { grid-template-columns: minmax(0, 1fr); }
   .t-case-rev .t-case-copy { order: 0; }
-  .t-works, .t-arch { grid-template-columns: minmax(0, 1fr); }
+  .t-works, .t-arch, .t-rpa { grid-template-columns: minmax(0, 1fr); }
   .t-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .t-stack > div { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .t .t-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
@@ -533,6 +542,7 @@ html[data-theme="dark"] .fo-repo-chip img.fo-brand-mono { filter: invert(1); }
   .t-c4-box .t-c4-row { flex-direction: column; gap: .25rem; }
   .t-c4-arrow { transform: rotate(90deg); }
   .t-dia-body { padding: .7rem; }
+  .t-rpa-envs { grid-template-columns: minmax(0, 1fr); }
   .t-layer { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
   .t-pair { grid-template-columns: minmax(0, 1fr); }
   .t-stack > div { padding: 1rem; }
